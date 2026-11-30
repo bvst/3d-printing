@@ -15,4 +15,11 @@ for f in "${files[@]}"; do
            --colorscheme=Tomorrow -o "$out/$base.png" "$f" 2>/dev/null || \
     echo "   (preview PNG skipped: no headless display)"
   python3 "$here/check_stl.py" "$out/$base.stl"
+  # PrusaSlicer project with settings: <base>.slicer.ini, else slicer.ini in the project folder
+  ini="$dir/$base.slicer.ini"; [[ -f "$ini" ]] || ini="$dir/slicer.ini"; [[ -f "$ini" ]] || ini=-
+  if command -v prusa-slicer >/dev/null; then
+    python3 "$here/make_3mf.py" "$out/$base.stl" "$ini" "$out/$base.3mf"
+  else
+    echo "   (3mf skipped: prusa-slicer not installed)"
+  fi
 done

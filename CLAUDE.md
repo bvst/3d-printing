@@ -24,5 +24,8 @@ accessories that complement things the owner already has. See README.md for the 
 - For repairs, ask where the original broke and reinforce that spot.
 - Material: PLA indoors/low heat; PETG for strength/water/mild heat; TPU flexible (feet, bumpers, gaskets, grips).
 - Always run `scripts/build.sh projects/<name>`, look at the PNG, and confirm the mesh is solid.
-- Commit generated `out/*.stl` so they can be downloaded and printed straight away.
+- Every project has a `slicer.ini` (`# material = pla|petg|tpu` + PrusaSlicer overrides such as
+  perimeters/fill_density/support_material). build.sh then writes `out/<part>.3mf` with all settings
+  embedded (see slicer/README.md). Commit `out/*.stl` and `out/*.3mf` so they can be printed straight away.
+- The owner uses PrusaSlicer on a Mac: point them to the .3mf, not raw settings.
 - For a critical fit, also offer a small "fit test" part (just the mating feature) to print first.

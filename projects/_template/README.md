@@ -11,6 +11,8 @@ What it is, what it fixes or complements.
 See `measurements.md` (copy from `templates/measurements.md`).
 
 ## Print settings
+Open `out/<part>.3mf` in PrusaSlicer (settings come from `slicer.ini`).
+
 - Orientation:
 - Layer height / walls / infill:
 - Supports:
