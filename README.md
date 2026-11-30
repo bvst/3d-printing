@@ -14,7 +14,9 @@ Parametric, measured, printable designs for three kinds of objects:
 2. **Measure** — copy `templates/measurements.md` into the project and fill it in (calipers, 3× each).
 3. **Design** — `projects/<name>/*.scad` (OpenSCAD). Measured values sit at the top of the file
    so a mis-measurement is a one-number fix.
-4. **Build** — `scripts/build.sh projects/<name>` → `out/*.stl` + `out/*.png` preview + mesh check.
+4. **Build** — `scripts/build.sh projects/<name>` → `out/*.stl`, `out/*.png` preview, mesh check, and
+   `out/*.3mf`: a PrusaSlicer project with printer, material and settings already chosen
+   (from the project's `slicer.ini`). Open the .3mf in PrusaSlicer → Slice → print.
 5. **Test print** — often just the critical part first (e.g. only the hole that fits the shaft).
 6. **Log & adjust** — record result in the project README's print log, tweak, reprint.
 
@@ -24,6 +26,8 @@ Parametric, measured, printable designs for three kinds of objects:
 lib/common.scad        tolerances (FIT_*), screw holes, nut traps, heat-set inserts, rounded boxes
 scripts/build.sh       render STL + PNG, run mesh checks
 scripts/check_stl.py   watertight / size / weight estimate
+scripts/make_3mf.py    STL + settings -> PrusaSlicer project (.3mf)
+slicer/                Prusa XL presets for PLA / PETG / TPU
 templates/             measurement sheet
 projects/_template/    copy this to start a new project
 projects/<name>/       one folder per object (README, measurements, .scad, out/)
@@ -46,4 +50,5 @@ and `HOLE_COMP` in `lib/common.scad`. All projects pick them up.
 
 ## Requirements
 
-OpenSCAD (2021+), Python 3 with `trimesh` (`pip install trimesh numpy`).
+OpenSCAD (2021+), Python 3 with `trimesh` (`pip install trimesh numpy`), and the `prusa-slicer`
+command for making .3mf files. For printing: PrusaSlicer (Mac/Windows/Linux).
