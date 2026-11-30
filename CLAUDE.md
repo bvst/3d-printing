@@ -4,7 +4,9 @@ Goal: design printable objects from real-world measurements — repairs, replica
 accessories that complement things the owner already has. See README.md for the workflow.
 
 ## Owner's setup
-- Printer: **Prusa XL** (build volume 360 x 360 x 360 mm), 0.4 mm nozzle (assumed - verify if it matters).
+- Printer: **Prusa XL 2T** (two tool heads, Input Shaper; build volume 360 x 360 x 360 mm), 0.4 mm nozzles
+  (assumed - verify if it matters). Parts print on tool 1 by default; the 2nd head allows two colours or
+  two materials in one print (e.g. PETG body + TPU grip, or PLA part + PETG as easy-release support).
 - Sheets: **Satin** (smooth, glossy-ish bottom; default for PLA) and **Textured powder-coated PEI**
   (textured bottom, releases PETG easily; good for TPU too).
 - Materials on hand: **PLA, PETG, TPU**. No ASA/ABS -> for outdoor/car parts use PETG.

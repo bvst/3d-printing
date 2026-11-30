@@ -35,7 +35,7 @@ projects/<name>/       one folder per object (README, measurements, .scad, out/)
 
 ## Printer
 
-Prusa XL (360 × 360 × 360 mm), Satin and Textured PEI sheets. Materials: PLA, PETG, TPU.
+Prusa XL 2T (two tool heads, 360 × 360 × 360 mm), Satin and Textured PEI sheets. Materials: PLA, PETG, TPU.
 
 | Material | Use for | Sheet |
 |----------|---------|-------|
