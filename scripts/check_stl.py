@@ -12,7 +12,7 @@ for path in sys.argv[1:]:
     print(f"   size  : {ext[0]:.1f} x {ext[1]:.1f} x {ext[2]:.1f} mm")
     print(f"   solid : {'yes' if m.is_watertight else 'NO - mesh has holes, fix before printing'}")
     print(f"   volume: {vol_cm3:.2f} cm3  (~{vol_cm3 * PLA_DENSITY:.0f} g PLA if 100% solid)")
-    if max(ext) > 250:
-        print("   WARN  : larger than 250 mm - check it fits your print bed")
+    if max(ext) > 360:
+        print("   WARN  : larger than 360 mm - does not fit the Prusa XL, split the part")
     if not m.is_watertight:
         sys.exit(1)
