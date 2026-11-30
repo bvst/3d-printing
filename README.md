@@ -29,9 +29,19 @@ projects/_template/    copy this to start a new project
 projects/<name>/       one folder per object (README, measurements, .scad, out/)
 ```
 
+## Printer
+
+Prusa XL (360 × 360 × 360 mm), Satin and Textured PEI sheets. Materials: PLA, PETG, TPU.
+
+| Material | Use for | Sheet |
+|----------|---------|-------|
+| PLA  | indoor parts, prototypes, fit tests | Satin |
+| PETG | strong parts, water, heat (car, sun, dishwasher-near) | Textured (or Satin + glue stick) |
+| TPU  | flexible: feet, bumpers, gaskets, grips | Textured |
+
 ## Calibrate tolerances once
 
-Every printer is a bit different. Print a test, then set `FIT_PRESS`, `FIT_SNUG`, `FIT_LOOSE`
+Every printer is a bit different. Print `projects/tolerance-test`, then set `FIT_PRESS`, `FIT_SNUG`, `FIT_LOOSE`
 and `HOLE_COMP` in `lib/common.scad`. All projects pick them up.
 
 ## Requirements
