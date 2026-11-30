@@ -4,7 +4,7 @@
 
 | Part     | Preset |
 |----------|--------|
-| Printer  | Original Prusa XL Input Shaper 0.4 nozzle (single tool) |
+| Printer  | Original Prusa XL - 2T Input Shaper 0.4 nozzle (both heads get the same filament settings; parts use tool 1) |
 | Print    | 0.20mm STRUCTURAL @XLIS 0.4 (strong, for functional parts) |
 | Filament | Generic PLA @XLIS / Generic PETG @XL / Generic FLEX @XL (TPU) |
 
@@ -17,4 +17,4 @@ Refresh after Prusa updates its profiles:
 git clone --depth 1 https://github.com/prusa3d/PrusaSlicer-settings-prusa-fff /tmp/p
 python3 slicer/resolve_presets.py /tmp/p/PrusaResearch/<newest>.ini slicer
 ```
-If the printer turns out to be a 2T/5T or XL+ model, change `PRINTER` in `resolve_presets.py` and re-run.
+Other printer variant (1T/5T/XL+)? Change `PRINTER` and `TOOLS` in `resolve_presets.py` and re-run.
