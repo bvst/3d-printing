@@ -2,7 +2,7 @@
 
 **Type:** accessory (julegave)
 **Status:** designing
-**Material:** PLA, two colours: **red** (tool 1) + **white** (tool 2)      **Printer:** Prusa XL+ 2T HF0.4
+**Material:** PLA, two colours: **red** (tool 2) + **white** (tool 1)      **Printer:** Prusa XL+ 2T HF0.4
 
 ![preview](out/sign_colour.png)
 
@@ -24,13 +24,15 @@ Two keyholes on the back hang it on two screws or nails.
 Open `out/sign.3mf` in PrusaSlicer (settings come from `slicer.ini`).
 
 - Sheet: **Satin**, back side down (keyholes face the sheet). No glue needed for PLA.
-- Filament: **red PLA in tool 1, white PLA in tool 2.**
-- Colour change: tool change to tool 2 at **z = 5.2 mm** (first layer above the 5.0 mm plate) is already in
+- Filament: **white PLA in tool 1, red PLA in tool 2.** The object starts on tool 2 (Extruder column = 2).
+- Colour change: tool change to tool 1 at **z = 5.2 mm** (first layer above the 5.0 mm plate) is already in
   the .3mf – you see it as a tick on the layer slider. Everything from there up (frame + text, 1.2 mm) is white.
   If you change `plate_t` or `relief`, update `# toolchange = ...` in `slicer.ini` to `plate_t + 0.2`.
 - Layer 0.2 mm, 3 walls, 20 % infill, ironing on the top (red) surface from the profile.
 - Supports: none. The keyhole head channel has a short (8 mm) bridge as its roof.
 - Estimate (local slice): ~1 h 15 min, ~45 g red + ~4 g white.
+- Other way round (red in tool 1)? Set `# extruder = 1` and `# toolchange = 5.2:2` in `slicer.ini`, or in
+  PrusaSlicer: object Extruder = 1 and right-click the slider tick → change extruder to 2.
 
 ## Print log
 | Date | Version | Result | Change for next |

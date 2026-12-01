@@ -1,5 +1,5 @@
 // Platform 9 3/4 sign - two colours by layer: red plate, white raised border + text.
-// Tool 1 (red) prints the plate up to z = plate_t; tool 2 (white) prints everything above.
+// Tool 2 (red) prints the plate up to z = plate_t; tool 1 (white) prints everything above.
 // The tool change height lives in slicer.ini ("# toolchange = ...") and must match plate_t + layer.
 include <../../lib/common.scad>
 
