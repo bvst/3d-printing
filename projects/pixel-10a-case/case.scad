@@ -4,6 +4,7 @@
 include <../../lib/common.scad>
 
 fit_test = false;   // true = quick rim-only print to check the fit (fit_test_rim.scad)
+pla_check = false;  // true = low, open PLA tray to check positions fast (position_check_pla.scad)
 
 // ---------- Measured / official ----------
 phone_w   = 73.0;    // Google spec
@@ -19,14 +20,22 @@ vol_y     = 72.75;   // measured on A4 sheet (top-down photo, zoomed): 61.9-83.6
 vol_len   = 22;      // measured
 
 // Camera window on the back, measured from the top edge and from the side edge nearest the camera
-cam_from_top  = 7;   // GUESS - verify: top edge of camera bar to top of phone
-cam_from_side = 7;   // GUESS - verify: camera side edge to the phone's side edge
-cam_len       = 36;  // GUESS - verify: lenses + flash, along the width
-cam_hgt       = 13;  // GUESS - verify
+// Measured from a top-down photo of the back on the A4 sheet, scaled by the phone's own 73 mm width.
+// The camera sits on the BUTTON side (seen from the back: top-left).
+cam_from_top  = 10.9;  // top of the black camera pill to the top of the phone
+cam_from_side = 6.4;   // pill end to the phone's side edge (button side)
+cam_len       = 31.5;  // pill length (across the phone)
+cam_hgt       = 19.6;  // pill height
+flash_d       = 6.4;   // flash (separate round window)
+flash_x       = 46.4;  // flash centre from the side edge (button side)
+flash_y       = 21.1;  // flash centre from the top
 
-// Bottom: USB-C + speaker + mics share one wide opening. Top: one mic.
-bottom_open_w = 46;  // GUESS - verify (covers USB-C and grilles)
-top_mic_w     = 10;  // GUESS - verify
+// Bottom (measured, photo of the bottom edge): grille | USB-C | grille, symmetric about the centre
+usb_w         = 13;    // USB-C opening, room for a cable plug's overmould (port is ~9 mm)
+usb_h         = 7.5;
+grille_x      = 16.7;  // grille centres at +/- this from the centre (grilles span 11.6-21.8 mm)
+grille_w      = 12.2;  // grille length + 1 mm margin each end
+top_mic_w     = 10;    // GUESS - verify: top mic
 
 // ---------- Design ----------
 tpu_fit    = 0.15;   // gap per side; TPU stretches, so keep it snug
@@ -77,7 +86,8 @@ module phone_cavity() {
     translate([0, 0, back_t]) rounded_slab(cav_w, cav_h, cr, phone_t, edge_r);
     // Screen opening: 45-degree lip, so it prints without support
     hull() {
-        translate([0, 0, back_t + phone_t - edge_r]) linear_extrude(0.01) rrect(cav_w, cav_h, cr);
+        // start just inside the cavity (avoids faces touching exactly at the corners)
+        translate([0, 0, back_t + phone_t - edge_r - 0.1]) linear_extrude(0.01) rrect(cav_w - 0.1, cav_h - 0.1, cr - 0.05);
         translate([0, 0, top_z - 0.01]) linear_extrude(0.02)
             rrect(cav_w - 2*lip_in, cav_h - 2*lip_in, cr - lip_in);
     }
@@ -96,16 +106,21 @@ module cutouts() {
     yt = cav_h/2;  // top inner edge
     side_slot("x", [ out_w/2, yt - power_y], power_len + 2);
     side_slot("x", [ out_w/2, yt - vol_y],   vol_len + 2);
-    side_slot("y", [0, -out_h/2], bottom_open_w);
+    side_slot("y", [0, -out_h/2], usb_w, usb_h);
+    for (sx = [-1, 1]) side_slot("y", [sx*grille_x, -out_h/2], grille_w, 4);
     side_slot("y", [0,  out_h/2], top_mic_w, 4);
     // Camera: top-left seen from the BACK = top-right seen from the front = +X here,
     // i.e. on the same side as the buttons.   GUESS - verify side
     cx =  cav_w/2 - cam_from_side - cam_len/2;
     cy =  yt - cam_from_top - cam_hgt/2;
+    // 1 mm margin, 45-degree chamfer outward so the ultrawide lens is not shaded.
     translate([cx, cy, -0.01]) hull() {
-        linear_extrude(0.01) rrect(cam_len + 2 + 2*back_t, cam_hgt + 2 + 2*back_t, cam_hgt/2 + back_t);
-        linear_extrude(back_t + 0.02) rrect(cam_len + 2, cam_hgt + 2, cam_hgt/2);
+        linear_extrude(0.01) rrect(cam_len + 2 + 2*back_t, cam_hgt + 2 + 2*back_t, cam_hgt/2 + 1 + back_t - 0.01);
+        linear_extrude(back_t + 0.02) rrect(cam_len + 2, cam_hgt + 2, cam_hgt/2 + 1 - 0.01);
     }
+    // Flash: own window, so a TPU ridge between them blocks flash glare into the lenses
+    translate([cav_w/2 - flash_x, yt - flash_y, -0.01])
+        cylinder(d1 = flash_d + 2 + 2*back_t, d2 = flash_d + 2, h = back_t + 0.02);
 }
 
 module kickstand_pocket() {
@@ -126,9 +141,16 @@ difference() {
     outer_body();
     phone_cavity();
     cutouts();
+    if (pla_check) {
+        // Low tray: cut just above the buttons/ports so the phone drops in (PLA can't stretch over a lip)
+        translate([-100, -100, phone_mid_z + 3.2]) cube([200, 200, 50]);
+    }
     if (fit_test) {
         // Keep only the rim, the corners and a strip of back around the camera
-        translate([0, -12, -1]) linear_extrude(back_t + 2) rrect(cav_w - 14, cav_h - 38, 6);
+        cut_top = cav_h/2 - cam_from_top - cam_hgt - 1 - back_t - 4;   // stay clear of the camera window
+        cut_bot = -cav_h/2 + 12;
+        translate([0, (cut_top + cut_bot)/2, -1]) linear_extrude(back_t + 2)
+            rrect(cav_w - 14, cut_top - cut_bot, 6);
     } else {
         kickstand_pocket();
     }
