@@ -1,0 +1,50 @@
+# LG GR-L207QVSK – plasttapp på isdispenserens motorhus
+
+**Type:** repair  **Status:** measuring (mål estimert fra foto)
+**Material:** PETG (tapp), PLA (målelære)   **Printer:** Prusa XL+ 2T, HF 0.4
+
+## Mål
+Hvit plasttapp i taket av fryseren, på motorhuset til isdispenseren (servicemanual GR-L207/GR-P207,
+«Ice & Water part»: motorhus 606A med isbit-solenoid 614A, se `ref_614A_solenoid.png`).
+Tappen har krage, rundt skaft og en ende med flate (D-profil) og tverrhull. D-enden går gjennom et
+hull med flate, og trinnet fra rund til D er stoppet. **Den knakk ved det trinnet** (`ref_broken_pin.jpg`).
+
+Solenoiden trekker skodda i isboksen for isbiter (knust is går uten den). Den går på 230 V:
+**trekk ut kontakten** før du skrur på motorhuset.
+
+## Mål (estimert, ingen skyvelære ennå)
+Skalert fra `ref_broken_pin.jpg` med skruehodet (antatt ca. 7,5 mm) som referanse, ±15–20 %.
+Alle står som `// GUESS - verify` i `pin.scad`.
+
+| Mål | Estimat (mm) | Mål med målelæren |
+|-----|-------------:|-------------------|
+| Krage diameter | 20.8 | linjal |
+| Krage tykkelse | 4.3 | linjal |
+| Skaft diameter | 12.3 | minste runde hull skaftet går i |
+| Skaft lengde (krage → start på flaten) | 40.8 | linjal |
+| D-ende lengde | 22.2 | linjal |
+| D-bredde (flate → motsatt rund side) | 9.5 | smaleste spor D-enden går i |
+| Tverrhull diameter | 4.6 | største pinne som går i hullet |
+| Tverrhull senter fra tuppen | 7.3 | linjal |
+
+## Filer
+- `out/gauge.3mf` – **målelære** (PLA, ca. 20 min): linjal, runde hull 10–15 mm, pinner 3–6 mm,
+  spor 7–12 mm, i 0,5 mm-trinn. Prøv originalbitene i den, og skriv målene inn øverst i `pin.scad`.
+- `out/pin.3mf` – tappen (PETG). **v0 er basert på estimatene.** Print den gjerne i PLA først og legg
+  den inntil originalen for å se om størrelsen stemmer.
+
+## Utskrift
+| Del | Materiale | Ark | Orientering | Support |
+|-----|-----------|-----|-------------|---------|
+| pin | PETG, 6 vegger, 100 % fyll | Teksturert PEI | Liggende, flaten opp (lagene går langs tappen) | Nei |
+| gauge | PLA, 3 vegger, 20 % | Satin | Flat | Nei |
+
+Hvorfor liggende: stående ville lagene gått på tvers ved D-trinnet, der originalen knakk.
+Tappen har en 0,4 mm flate i bunnen og samme flate på kragen så den ligger stødig uten support
+(kragen kan fortsatt ikke gå gjennom et hull på skaftets størrelse).
+Forsterkning: 0,6 mm hulkil ved D-trinnet, massiv PETG.
+
+## Print-logg
+| Dato | Versjon | Resultat | Endring til neste |
+|------|---------|----------|-------------------|
+| | v0 (estimat) | | |
