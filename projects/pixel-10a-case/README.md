@@ -1,6 +1,6 @@
 # Pixel 10a – rugged TPU-deksel med PLA-støttebein
 
-**Type:** accessory  **Status:** v2 – alle mål tatt, klar for posisjonstest  **Printer:** Prusa XL 2T
+**Type:** accessory  **Status:** v3 – justert etter posisjonstest i PLA  **Printer:** Prusa XL 2T
 
 | Del | Fil | Materiale | Plate | Retning | Support |
 |-----|-----|-----------|-------|---------|---------|
@@ -28,8 +28,8 @@ Telefonen med skjermen mot deg:
 | `edge_r` | Avrunding på kanten foran/bak | 1,5 |
 | `power_y`, `power_len` | Av/på: toppkant → midten av knappen, og knappens lengde | **48,5 / 12 (målt)** |
 | `vol_y`, `vol_len` | Volum: toppkant → midten, og lengde | **72,75 / 22 (målt)** |
-| `cam_from_top`, `cam_from_side`, `cam_len`, `cam_hgt` | Kamerapille på baksiden | **10,9 / 6,4 / 31,5 / 19,6 (målt)** |
-| `flash_x`, `flash_y`, `flash_d` | Blits (eget hull) | **46,4 / 21,1 / 6,4 (målt)** |
+| `cam_from_top`, `cam_from_side`, `cam_len`, `cam_hgt` | Kamerapille på baksiden | **12,0 / 7,3 / 31,0 / 19,4 (justert etter PLA-test)** |
+| `flash_x`, `flash_y`, `flash_d` | Blits (eget hull) | **46,5 / 22,0 / 6,4 (justert etter PLA-test)** |
 | `usb_w`, `grille_x`, `grille_w` | Bunn: USB-C i midten, høyttaler/mik-rister på ±11,6–21,8 mm | **målt** |
 | side | Kameraet er på samme side som knappene (sett bakfra: øverst til venstre) | **ja (bekreftet)** |
 
@@ -40,3 +40,4 @@ TPU-dekselet sitter (TPU strekker seg, så det er tilgivende).
 ## Print log
 | Dato | Versjon | Resultat | Endring til neste |
 |------|---------|----------|-------------------|
+| 2026-12-01 | v2 posisjonstest (PLA) | Passer. Kamera/blits ~1 mm for høyt, topp-mik feil plassert (sitter 22,7 mm mot knappesiden) | v3: kamera/blits flyttet, rundt mik-hull |

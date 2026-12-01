@@ -22,20 +22,22 @@ vol_len   = 22;      // measured
 // Camera window on the back, measured from the top edge and from the side edge nearest the camera
 // Measured from a top-down photo of the back on the A4 sheet, scaled by the phone's own 73 mm width.
 // The camera sits on the BUTTON side (seen from the back: top-left).
-cam_from_top  = 10.9;  // top of the black camera pill to the top of the phone
-cam_from_side = 6.4;   // pill end to the phone's side edge (button side)
-cam_len       = 31.5;  // pill length (across the phone)
-cam_hgt       = 19.6;  // pill height
+// v3: corrected after the PLA position check (pill and flash sat ~1 mm lower than the photo said).
+cam_from_top  = 12.0;  // top of the black camera pill to the top of the phone
+cam_from_side = 7.3;   // pill end to the phone's side edge (button side)
+cam_len       = 31.0;  // pill length (across the phone)
+cam_hgt       = 19.4;  // pill height
 flash_d       = 6.4;   // flash (separate round window)
-flash_x       = 46.4;  // flash centre from the side edge (button side)
-flash_y       = 21.1;  // flash centre from the top
+flash_x       = 46.5;  // flash centre from the side edge (button side)
+flash_y       = 22.0;  // flash centre from the top
 
 // Bottom (measured, photo of the bottom edge): grille | USB-C | grille, symmetric about the centre
 usb_w         = 13;    // USB-C opening, room for a cable plug's overmould (port is ~9 mm)
 usb_h         = 7.5;
 grille_x      = 16.7;  // grille centres at +/- this from the centre (grilles span 11.6-21.8 mm)
 grille_w      = 12.2;  // grille length + 1 mm margin each end
-top_mic_w     = 10;    // GUESS - verify: top mic
+top_mic_x     = 22.7;  // top mic: from the centre toward the button side (photo of top edge)
+top_mic_d     = 4.0;   // round hole, ~1 mm pinhole on the phone
 
 // ---------- Design ----------
 tpu_fit    = 0.15;   // gap per side; TPU stretches, so keep it snug
@@ -108,7 +110,7 @@ module cutouts() {
     side_slot("x", [ out_w/2, yt - vol_y],   vol_len + 2);
     side_slot("y", [0, -out_h/2], usb_w, usb_h);
     for (sx = [-1, 1]) side_slot("y", [sx*grille_x, -out_h/2], grille_w, 4);
-    side_slot("y", [0,  out_h/2], top_mic_w, 4);
+    side_slot("y", [top_mic_x, out_h/2], top_mic_d, top_mic_d);
     // Camera: top-left seen from the BACK = top-right seen from the front = +X here,
     // i.e. on the same side as the buttons.   GUESS - verify side
     cx =  cav_w/2 - cam_from_side - cam_len/2;
