@@ -9,14 +9,14 @@ fit_test = false;   // true = quick rim-only print to check the fit (fit_test_ri
 phone_w   = 73.0;    // Google spec
 phone_h   = 153.9;   // Google spec
 phone_t   = 9.0;     // Google spec
-corner_r  = 9.5;     // GUESS - verify: radius of the corners seen from the front
+corner_r  = 12.5;    // measured: between the r=12 and r=13 gauges on the A4 sheet
 edge_r    = 1.5;     // GUESS - verify: rounding of front/back edges (frame is flat)
 
 // Right side (+X), measured from the TOP edge of the phone to the CENTRE of the button
-power_y   = 47;      // GUESS - verify
-power_len = 13;      // GUESS - verify
-vol_y     = 73;      // GUESS - verify
-vol_len   = 26;      // GUESS - verify
+power_y   = 48;      // measured on A4 sheet (photo): 42-54 mm
+power_len = 12;      // measured
+vol_y     = 72.5;    // measured on A4 sheet (photo): 61.5-83.5 mm
+vol_len   = 22;      // measured
 
 // Camera window on the back, measured from the top edge and from the side edge nearest the camera
 cam_from_top  = 7;   // GUESS - verify: top edge of camera bar to top of phone
