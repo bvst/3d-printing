@@ -1,0 +1,73 @@
+// Shared geometry for the LG ice dispenser pin (included by pin.scad and variants.scad).
+// LG GR-L207 side-by-side: white plastic pin on the ice dispenser motor housing
+// (cube-ice solenoid / shutter linkage, service manual pos. 606A/614A).
+// Shape: round flange - round shaft - D-flat end with cross hole.
+// The D-flat passes through a keyed hole; the step from round to D is the stop.
+// The original broke at that step.
+include <../../lib/common.scad>
+
+// ---------- Measured (estimated from photo, see README) ----------
+// No calipers yet: scaled from a photo using a screw as reference (+-15-20 %).
+// Measure with gauge.scad and replace these values before the final print.
+flange_d     = 20.8;  // GUESS - verify (gauge: ruler)
+flange_t     =  4.3;  // GUESS - verify (gauge: ruler)
+shaft_d      = 12.3;  // GUESS - verify (gauge: hole row "SKAFT")
+shaft_len    = 40.8;  // GUESS - verify: flange face -> start of D-flat
+d_len        = 22.2;  // GUESS - verify: length of the D-flat end piece
+d_width      =  9.5;  // GUESS - verify: flat face -> opposite round side (gauge: slot comb)
+hole_d       =  4.6;  // GUESS - verify (gauge: peg row "HULL")
+hole_from_end=  7.3;  // GUESS - verify: tip of pin -> centre of cross hole
+
+// ---------- Design choices ----------------------------------------
+fit          = FIT_SNUG; // shaft and D end slide through holes in the mating parts
+step_fillet  = 0.6;  // fillet at the round->D step (where the original cracked)
+tip_chamfer  = 0.6;  // eases the D end into its keyed hole
+bed_flat     = 0.4;  // flat along the bottom so it prints lying down without supports
+tag_depth    = 0.8;  // engraved letter on the outer flange face
+tag_font     = "DejaVu Sans:style=Bold";
+eps          = 0.01;
+
+// s scales every measured value (the photo scale is the big unknown); fit/fillets do not scale.
+// Pin along +X, D-flat facing up (+Z) so the cross hole prints vertical (round).
+module pin(s = 1, tag = "") {
+    fd = flange_d * s;  ft = flange_t * s;  sd = shaft_d * s;  sl = shaft_len * s;
+    dl = d_len * s;     dw = d_width * s;   hd = hole_d * s;   he = hole_from_end * s;
+    r  = (sd - fit) / 2;
+    fz = dw - fit - r;            // height of the D-flat above the axis
+    xd = ft + sl;                 // start of the D-flat
+    L  = xd + dl;
+    zb = -r + bed_flat;           // bed plane
+    w  = 2 * sqrt(r*r - fz*fz);   // width of the flat
+    translate([0, 0, -zb]) difference() {
+        union() {
+            rotate([0, 90, 0]) cylinder(d = fd, h = ft + eps);
+            translate([ft, 0, 0]) rotate([0, 90, 0]) cylinder(r = r, h = sl + eps);
+            intersection() {
+                translate([xd, 0, 0]) rotate([0, 90, 0]) union() {
+                    cylinder(r = r, h = dl - tip_chamfer);
+                    translate([0, 0, dl - tip_chamfer])
+                        cylinder(r1 = r, r2 = r - tip_chamfer, h = tip_chamfer);
+                }
+                translate([xd - eps, -r - 1, -r - 1]) cube([dl + 2*eps, 2*r + 2, fz + r + 1]);
+            }
+            intersection() {   // fillet between step face and flat
+                translate([xd, 0, fz]) rotate([90, 0, 0]) linear_extrude(w + 2, center = true)
+                    difference() {
+                        square(step_fillet);
+                        translate([step_fillet, step_fillet]) circle(r = step_fillet, $fn = 32);
+                    }
+                translate([xd - eps, 0, 0]) rotate([0, 90, 0]) cylinder(r = r, h = step_fillet + 2*eps);
+            }
+        }
+        // flat bottom (flange cut on the same plane; it still cannot pass a shaft-size hole)
+        translate([-1, -fd, zb - fd]) cube([L + 2, 2*fd, fd]);
+        // cross hole
+        translate([L - he, 0, -r - 1]) hole(hd, 2*r + 2);
+        // letter on the outer flange face, readable when looking at the head
+        if (tag != "")
+            translate([tag_depth, 0, (fd/2 + zb) / 2]) rotate([90, 0, -90])
+                linear_extrude(tag_depth + eps)
+                    text(tag, size = (fd/2 - zb) * 0.45, font = tag_font,
+                         halign = "center", valign = "center");
+    }
+}

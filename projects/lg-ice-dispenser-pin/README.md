@@ -28,15 +28,40 @@ Alle står som `// GUESS - verify` i `pin.scad`.
 | Tverrhull senter fra tuppen | 7.3 | linjal |
 
 ## Filer
-- `out/gauge.3mf` – **målelære** (PLA, ca. 20 min): linjal, runde hull 10–15 mm, pinner 3–6 mm,
+- `out/variants.3mf` – **testsett A–E** (PLA, ca. 1 t): samme tapp i 5 størrelser, bokstaven er gravert
+  i enden av kragen. Gi alle fem til den som har kjøleskapet, og få svar på hvilken bokstav som passer best.
+- `out/gauge.3mf` – **målelære** (PLA, ca. 1 t 30 min): linjal, runde hull 10–15 mm, pinner 3–6 mm,
   spor 7–12 mm, i 0,5 mm-trinn. Prøv originalbitene i den, og skriv målene inn øverst i `pin.scad`.
 - `out/pin.3mf` – tappen (PETG). **v0 er basert på estimatene.** Print den gjerne i PLA først og legg
   den inntil originalen for å se om størrelsen stemmer.
+
+## Testsett A–E
+Alle mål skaleres sammen, fordi målestokken fra bildet er det mest usikre.
+
+| Bokstav | Skala | Krage Ø | Skaft Ø | Skaft lengde | D-ende lengde | D-bredde | Tverrhull Ø | Total lengde |
+|---|---|---|---|---|---|---|---|---|
+| A | 85 % | 17.7 | 10.5 | 34.7 | 18.9 | 8.1 | 3.9 | 57.2 |
+| B | 92 % | 19.1 | 11.3 | 37.5 | 20.4 | 8.7 | 4.2 | 61.9 |
+| C | 100 % | 20.8 | 12.3 | 40.8 | 22.2 | 9.5 | 4.6 | 67.3 |
+| D | 108 % | 22.5 | 13.3 | 44.1 | 24.0 | 10.3 | 5.0 | 72.7 |
+| E | 116 % | 24.1 | 14.3 | 47.3 | 25.8 | 11.0 | 5.3 | 78.1 |
+
+(Skaft og D-ende blir i tillegg 0,2 mm smalere for glideklaring, tverrhullet kompenseres med `HOLE_COMP`.)
+Når en bokstav passer best: sett `s` i `pin.scad` til den skalaen, eller juster enkeltmålene i `_pin.scad`,
+og print den endelige tappen i PETG. Passer to bokstaver halvveis, ta midt imellom (f.eks. 0,96).
+
+## Utskriftstider (PrusaSlicer-estimat, pluss ca. 5 min oppvarming/kalibrering)
+| Hva | PLA | PETG |
+|---|---|---|
+| Testsett A–E (3 vegger, 20 %) | 1 t 1 min | 1 t 3 min |
+| Én tapp, massiv (6 vegger, 100 %) | 21 min | 21 min |
+| Målelære | 1 t 26 min | – |
 
 ## Utskrift
 | Del | Materiale | Ark | Orientering | Support |
 |-----|-----------|-----|-------------|---------|
 | pin | PETG, 6 vegger, 100 % fyll | Teksturert PEI | Liggende, flaten opp (lagene går langs tappen) | Nei |
+| variants | PLA, 3 vegger, 20 % | Satin | Liggende som pin | Nei |
 | gauge | PLA, 3 vegger, 20 % | Satin | Flat | Nei |
 
 Hvorfor liggende: stående ville lagene gått på tvers ved D-trinnet, der originalen knakk.
