@@ -23,7 +23,7 @@ Målearket `out/maleark_A4.pdf` (skriv ut i 100 %) har telefonomriss 1:1, linjal
 Telefonen med skjermen mot deg:
 | Variabel i `case.scad` | Hva | Gjetning |
 |---|---|---|
-| `corner_r` | Hjørneradius sett forfra | **12,5 (målt, mellom r=12 og r=13)** |
+| `corner_r` | Hjørneradius sett forfra | **12 (målt med hjørnemal)** |
 | `edge_r` | Avrunding på kanten foran/bak | 1,5 |
 | `power_y`, `power_len` | Av/på: toppkant → midten av knappen, og knappens lengde | **48,5 / 12 (målt)** |
 | `vol_y`, `vol_len` | Volum: toppkant → midten, og lengde | **72,75 / 22 (målt)** |
