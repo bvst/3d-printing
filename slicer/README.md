@@ -18,3 +18,11 @@ git clone --depth 1 https://github.com/prusa3d/PrusaSlicer-settings-prusa-fff /t
 python3 slicer/resolve_presets.py /tmp/p/PrusaResearch/<newest>.ini slicer
 ```
 Other printer variant (1T/5T/XL+)? Change `PRINTER` and `TOOLS` in `resolve_presets.py` and re-run.
+
+## Option types (XL 2T)
+On a two-tool printer every filament setting needs one value per tool. How values are joined
+depends on the option type (numbers/bools/enums `,`, strings `;`, scalars once), taken from
+PrusaSlicer's own source and stored in `option_types.json`. `scripts/make_3mf.py` validates the
+result and refuses to write a 3MF that PrusaSlicer would reject.
+To refresh: `git show version_<x.y.z>:src/libslic3r/PrintConfig.cpp` from the PrusaSlicer repo,
+re-extract `add(...)`/`add_nullable(...)` types (see git history of this file).

@@ -4,7 +4,7 @@
 Usage: resolve_presets.py <PrusaResearch.ini> <out_dir>
 Re-run when Prusa updates its profiles. The output files are committed in slicer/.
 """
-import sys, re, pathlib
+import sys, re, json, pathlib
 
 PRINTER = "Original Prusa XL - 2T Input Shaper 0.4 nozzle"
 TOOLS   = 2   # XL 2T: filament settings are repeated once per tool head
@@ -30,13 +30,20 @@ def parse(path):
             cur[k.strip()] = v[1:] if v.startswith(" ") else v
     return sections
 
-NUMERIC = re.compile(r"^(-?\d+(\.\d+)?%?|nil)$")
+# Option types from PrusaSlicer's own source (slicer/option_types.json). Vector options get one
+# value per tool head: number/bool/enum vectors join with ',', string vectors with ';'.
+TYPES = json.load(open(pathlib.Path(__file__).with_name("option_types.json")))["types"]
+COMMA_VECTORS = {"coFloats", "coInts", "coBools", "coPercents", "coFloatsOrPercents", "coEnums", "coPoints"}
 
-def per_tool(v):
-    """One value per tool head: numbers/bools/percents join with ',', strings with ';'."""
-    if TOOLS == 1 or not v.strip():
-        return v
-    return ("," if NUMERIC.match(v.strip()) else ";").join([v] * TOOLS)
+def per_tool(key, v):
+    t = TYPES.get(key)
+    if TOOLS == 1 or not v.strip() or t is None or not t.endswith("s") or t == "coPoints":
+        return v                      # scalar (or unknown): one value
+    if t in COMMA_VECTORS:
+        return ",".join([v] * TOOLS)
+    if t == "coStrings":
+        return ";".join([v] * TOOLS)
+    return v
 
 def resolve(sections, kind, name, seen=()):
     own = sections[(kind, name)]
@@ -63,7 +70,7 @@ def main(src, dst):
         cond = fil.pop("compatible_printers_condition", "")
         fil.pop("compatible_printers", None); fil.pop("compatible_prints", None)
         fil.pop("compatible_prints_condition", None); fil.pop("renamed_from", None)
-        fil = {k: per_tool(v) for k, v in fil.items()}
+        fil = {k: per_tool(k, v) for k, v in fil.items()}
         cfg = {**printer, **prt, **fil,
                "printer_settings_id": PRINTER, "print_settings_id": PRINT,
                "filament_settings_id": ";".join([f'"{fil_name}"'] * TOOLS)}
