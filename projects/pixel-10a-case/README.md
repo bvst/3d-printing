@@ -19,6 +19,7 @@
   For liggende visning (landskap), ca. 35° helning.
 
 ## Mål som må sjekkes (skyvelære)
+Målearket `out/maleark_A4.pdf` (skriv ut i 100 %) har telefonomriss 1:1, linjaler og hjørnemal.
 Telefonen med skjermen mot deg:
 | Variabel i `case.scad` | Hva | Gjetning |
 |---|---|---|
