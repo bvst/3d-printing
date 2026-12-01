@@ -9,7 +9,7 @@ fit_test = false;   // true = quick rim-only print to check the fit (fit_test_ri
 phone_w   = 73.0;    // Google spec
 phone_h   = 153.9;   // Google spec
 phone_t   = 9.0;     // Google spec
-corner_r  = 12.5;    // measured: between the r=12 and r=13 gauges on the A4 sheet
+corner_r  = 12.0;    // measured: r=12 gauge on the A4 sheet fits best (owner)
 edge_r    = 1.5;     // GUESS - verify: rounding of front/back edges (frame is flat)
 
 // Right side (+X), measured from the TOP edge of the phone to the CENTRE of the button
