@@ -4,7 +4,8 @@
 set -euo pipefail
 target="${1:?usage: build.sh projects/<name>|file.scad}"
 here="$(cd "$(dirname "$0")" && pwd)"
-if [[ -d "$target" ]]; then files=("$target"/*.scad); else files=("$target"); fi
+# Files starting with "_" are shared includes, not parts.
+if [[ -d "$target" ]]; then files=(); for f in "$target"/*.scad; do [[ "$(basename "$f")" == _* ]] || files+=("$f"); done; else files=("$target"); fi
 # PNG previews need a display; use a virtual one when headless.
 shot=(openscad); [[ -z "${DISPLAY:-}" ]] && command -v xvfb-run >/dev/null && shot=(xvfb-run -a openscad)
 for f in "${files[@]}"; do
