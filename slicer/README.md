@@ -4,9 +4,9 @@
 
 | Part     | Preset |
 |----------|--------|
-| Printer  | Original Prusa XL - 2T Input Shaper 0.4 nozzle (both heads get the same filament settings; parts use tool 1) |
-| Print    | 0.20mm STRUCTURAL @XLIS 0.4 (strong, for functional parts) |
-| Filament | Generic PLA @XLIS / Generic PETG @XL / Generic FLEX @XL (TPU) |
+| Printer  | Prusa XL+ 2T HF0.4 nozzle (both heads get the same filament settings; parts use tool 1) |
+| Print    | 0.20mm Balanced ★ @XL+ HF0.4 (Prusa default for XL+) |
+| Filament | Generic PLA @XL+ HF0.4 / Generic PETG @XL+ HF0.4 / Generic FLEX @XL+ (TPU) |
 
 `scripts/build.sh` uses them, plus the project's `slicer.ini` overrides, to write `out/<part>.3mf`.
 Open that file in PrusaSlicer → everything is already selected → **Slice** → **Send/Export**.
