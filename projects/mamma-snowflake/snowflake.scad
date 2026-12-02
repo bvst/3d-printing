@@ -4,7 +4,7 @@
 include <../../lib/common.scad>
 
 // ---------- Content (edit these) -------------------------------
-names       = ["Navn1", "Navn2", "Navn3", "Navn4", "Navn5", "Navn6"];  // PLACEHOLDER - one arm each, 4-8 works best
+names       = ["Pappa", "May-Britt", "Bjørn-Vegard", "Rerngruthai", "Odin", "Theo"];  // clockwise from the top arm
 centre_text = "Mamma";
 back_lines  = ["God jul", "2026"];   // red, inlaid flush in the back (bed side). [] = none
 
@@ -16,24 +16,25 @@ raise_t    = 0.8;      // red hearts/names on top (4 layers)
 inlay_t    = 0.4;      // back text inlaid in the first 2 layers
 arm_w      = 9;        // main arm width (holds the name)
 text_r0    = 19;       // name starts here (outside the centre heart)
-text_r1    = 41;       // name ends here
+text_r1    = 50;       // name ends here (long enough for 12 letters at ~3.6 mm)
 text_max   = 5.2;      // largest letter height on an arm
-char_w     = 0.66;     // average glyph width / size for the bold font (sizes text to fit)
-tip_r      = 50;       // centre of the heart at each arm tip
+same_size  = true;     // all names the same height (sized to fit the longest)
+char_w     = 0.70;     // glyph width / size for the bold font (measured: "Bjørn-Vegard" = 8.35 x size)
+tip_r      = 58;       // centre of the heart at each arm tip
 tip_w      = 12;       // width of that heart
 heart_w    = 31;       // centre heart
 rim        = 1.4;      // white rim around every red heart
-spike_len  = 31;       // snowflake spikes between the arms
+spike_len  = 38;       // snowflake spikes between the arms
 spike_w    = 3.6;
 twig_at    = [0.45, 0.72];   // where the twigs split off a spike (fraction of its length)
-twig_len   = [9, 6];
+twig_len   = [11, 7];
 twig_w     = 2.8;
 loop_d     = 9;        // hanging loop (outer) on the top arm
 loop_hole  = 4.2;
 edge_r     = 0.8;      // soften all outer corners
 
 n = len(names);
-function ang(i) = 90 + i * 360 / n;     // arm 0 points up (hanging loop there)
+function ang(i) = 90 - i * 360 / n;     // arm 0 points up (hanging loop there), then clockwise
 
 // Heart pointing +Y, centred on its bounding box, `w` wide.
 module heart2d(w) {
@@ -70,7 +71,8 @@ module loop_hole2d() translate([0, tip_r + tip_w / 2 + loop_d / 2 - 1]) circle(d
 // Name on arm i, reading left-to-right (arms on the left are turned around).
 module name2d(i) {
     a = ang(i); len_ = text_r1 - text_r0;
-    sz = min(text_max, len_ / (max(1, len(names[i])) * char_w));
+    chars = same_size ? max([for (s = names) len(s)]) : max(1, len(names[i]));
+    sz = min(text_max, len_ / (chars * char_w));
     flip = cos(a) < -0.01 || (abs(cos(a)) <= 0.01 && sin(a) < 0);
     rotate(a) translate([(text_r0 + text_r1) / 2, 0]) rotate(flip ? 180 : 0)
         text(names[i], size = sz, font = font, halign = "center", valign = "center");

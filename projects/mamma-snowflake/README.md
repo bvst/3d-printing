@@ -1,6 +1,6 @@
 # Familiesnøkrystall – julepynt til Mamma
 
-**Type:** accessory (gave)  **Status:** designing – venter på navn  **Printer:** Prusa XL+ 2T
+**Type:** accessory (gave)  **Status:** klar til print  **Printer:** Prusa XL+ 2T
 
 En hvit snøkrystall med én arm per familiemedlem. Navnet står i rødt langs armen, med et rødt hjerte
 ytterst. Alle armene møtes i et rødt hjerte i midten der det står «Mamma». Hun er midtpunktet som
@@ -10,7 +10,7 @@ holder familien sammen. På baksiden står «God jul 2026», felt inn i flaten i
 |-----|-----|-----------|-------|---------|---------|
 | Snøkrystall (2 farger) | `out/snowflake.3mf` | PLA, **hvit i hode 1, rød i hode 2** | Satin | bakside ned, flat | nei |
 
-Ca. 102 × 121 × 3,2 mm med hempe, ca. 13 g PLA.
+Ca. 118 × 137 × 3,2 mm med hempe, ca. 15 g PLA.
 
 ## Slik endrer du innholdet
 Øverst i `snowflake.scad`:
