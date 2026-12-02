@@ -2,6 +2,7 @@
 """Build a PrusaSlicer project (.3mf) with printer, print and filament settings embedded.
 
 Usage: make_3mf.py <part.stl> <project slicer.ini or -> <out.3mf>
+       make_3mf.py <a.stl@2,b.stl@1,...> <ini> <out.3mf>   one object, each STL a part on that tool
 
 The project's slicer.ini picks the material with a line '# material = pla|petg|tpu'
 and may override any PrusaSlicer setting (perimeters = 3, fill_density = 30%, ...).
@@ -11,6 +12,7 @@ to that tool from the layer printed at <print_z> upward (like a tool-change tick
 Base settings come from slicer/xl_<material>.ini (flattened Prusa XL system presets).
 """
 import json, os, re, subprocess, sys, tempfile, zipfile
+from xml.sax.saxutils import escape
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 BED_CENTER = "180,180"   # Prusa XL: 360 x 360
@@ -52,6 +54,44 @@ def validate(cfg):
             bad.append(f"{k} needs {tools} values (one per tool): {v[:60]}")
     return bad
 
+def multipart_model(parts):
+    """3dmodel.model + Slic3r_PE_model.config for ONE object whose parts (volumes) use given tools.
+    Part coordinates are kept as modelled (they line up); the object is centred on the bed."""
+    import numpy as np, trimesh
+    meshes = [(os.path.basename(p), trimesh.load(p, force="mesh"), t) for p, t in parts]
+    allv = np.vstack([m.vertices for _, m, _ in meshes])
+    lo, hi = allv.min(0), allv.max(0)
+    shift = np.array([-(lo[0] + hi[0]) / 2, -(lo[1] + hi[1]) / 2, -lo[2]])
+    bx, by = (float(v) for v in BED_CENTER.split(","))
+    verts, tris, vols, off, tri0 = [], [], [], 0, 0
+    for name, m, tool in meshes:
+        verts += [f'     <vertex x="{x:.6f}" y="{y:.6f}" z="{z:.6f}"/>' for x, y, z in m.vertices + shift]
+        tris += [f'     <triangle v1="{a + off}" v2="{b + off}" v3="{c + off}"/>' for a, b, c in m.faces]
+        vols.append((name, tool, tri0, tri0 + len(m.faces) - 1))
+        off += len(m.vertices); tri0 += len(m.faces)
+    model = ('<?xml version="1.0" encoding="UTF-8"?>\n<model unit="millimeter" xml:lang="en-US" '
+             'xmlns="http://schemas.microsoft.com/3dmanufacturing/core/2015/02" '
+             'xmlns:slic3rpe="http://schemas.slic3r.org/3mf/2017/06">\n'
+             ' <metadata name="slic3rpe:Version3mf">1</metadata>\n <resources>\n  <object id="1" type="model">\n'
+             '   <mesh>\n    <vertices>\n' + "\n".join(verts) + '\n    </vertices>\n    <triangles>\n'
+             + "\n".join(tris) + '\n    </triangles>\n   </mesh>\n  </object>\n </resources>\n <build>\n'
+             f'  <item objectid="1" transform="1 0 0 0 1 0 0 0 1 {bx:g} {by:g} 0" printable="1"/>\n'
+             ' </build>\n</model>\n')
+    obj = os.path.splitext(meshes[0][0])[0].rsplit("_", 1)[0]
+    cfg = ('<?xml version="1.0" encoding="UTF-8"?>\n<config>\n <object id="1" instances_count="1">\n'
+           f'  <metadata type="object" key="name" value="{escape(obj)}"/>\n'
+           f'  <metadata type="object" key="extruder" value="{vols[0][1]}"/>\n')
+    for name, tool, first, last in vols:
+        cfg += (f'  <volume firstid="{first}" lastid="{last}">\n'
+                f'   <metadata type="volume" key="name" value="{escape(name)}"/>\n'
+                '   <metadata type="volume" key="volume_type" value="ModelPart"/>\n'
+                '   <metadata type="volume" key="matrix" value="1 0 0 0 0 1 0 0 0 0 1 0 0 0 0 1"/>\n'
+                f'   <metadata type="volume" key="extruder" value="{tool}"/>\n'
+                '   <mesh edges_fixed="0" degenerate_facets="0" facets_removed="0" facets_reversed="0" backwards_edges="0"/>\n'
+                '  </volume>\n')
+    cfg += ' </object>\n</config>\n'
+    return model, cfg
+
 def read_ini(path):
     cfg = {}
     for line in open(path, encoding="utf-8"):
@@ -63,6 +103,9 @@ def read_ini(path):
     return cfg
 
 def main(stl, project_ini, out):
+    parts = [(p.rsplit("@", 1)[0], int(p.rsplit("@", 1)[1])) if "@" in p else (p, 1) for p in stl.split(",")]
+    multipart = len(parts) > 1 or "@" in stl
+    stl = parts[0][0]
     material, overrides, toolchanges, extruder = "pla", {}, [], None
     if project_ini != "-" and os.path.exists(project_ini):
         m = re.search(r"^#\s*material\s*=\s*(\w+)", open(project_ini).read(), re.M)
@@ -108,8 +151,14 @@ def main(stl, project_ini, out):
                 if item.filename == "Metadata/Slic3r_PE_model.config" and extruder:
                     data = re.sub(rb'(<metadata type="object" key="name"[^>]*/>)',
                                   rb'\1\n  <metadata type="object" key="extruder" value="%d"/>' % extruder, data, count=1)
+                if multipart and item.filename in ("3D/3dmodel.model", "Metadata/Slic3r_PE_model.config"):
+                    continue
                 if item.filename != "Metadata/Slic3r_PE.config":
                     dst.writestr(item, data)
+            if multipart:
+                model, mcfg = multipart_model(parts)
+                dst.writestr("3D/3dmodel.model", model)
+                dst.writestr("Metadata/Slic3r_PE_model.config", mcfg)
             text = "; generated by PrusaSlicer 2.7.2 (settings injected by scripts/make_3mf.py)\n\n"
             text += "".join(f"; {k} = {cfg[k]}\n" for k in sorted(cfg))
             dst.writestr("Metadata/Slic3r_PE.config", text)
@@ -125,6 +174,7 @@ def main(stl, project_ini, out):
     print(f"   3mf   : {os.path.relpath(out, ROOT)}  ({material.upper()}, {cfg['print_settings_id']}, "
           f"{cfg.get('perimeters')} walls, {cfg.get('fill_density')} infill)"
           + (f"\n   tool  : starts on T{extruder}" if extruder else "")
+          + ("".join(f"\n   part  : {os.path.basename(p)} on T{t}" for p, t in parts) if multipart else "")
           + "".join(f"\n   tool  : T{t} from z={z:g}" for z, t in sorted(toolchanges)))
 
 if __name__ == "__main__":

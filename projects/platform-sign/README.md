@@ -1,7 +1,7 @@
 # Perrong 9¾-skilt (Harry Potter)
 
 **Type:** accessory (julegave)
-**Status:** designing
+**Status:** done
 **Material:** PLA, two colours: **red** (tool 2) + **white** (tool 1)      **Printer:** Prusa XL+ 2T HF0.4
 
 ![preview](out/sign_colour.png)
@@ -37,3 +37,4 @@ Open `out/sign.3mf` in PrusaSlicer (settings come from `slicer.ini`).
 ## Print log
 | Date | Version | Result | Change for next |
 |------|---------|--------|-----------------|
+| 2026-12 | v1 | Printed, looked very good | Owner wants the round station badge -> projects/platform-badge |

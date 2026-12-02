@@ -11,15 +11,30 @@ shot=(openscad); [[ -z "${DISPLAY:-}" ]] && command -v xvfb-run >/dev/null && sh
 for f in "${files[@]}"; do
   dir="$(dirname "$f")"; base="$(basename "$f" .scad)"; out="$dir/out"; mkdir -p "$out"
   echo "== $f"
-  openscad -q -o "$out/$base.stl" "$f"
-  "${shot[@]}" -q --render --autocenter --viewall --imgsize=800,600 \
+  # Multi-colour parts: a line "// parts = <name>:<tool>, ..." renders each part (-D part="<name>")
+  # to out/<base>_<name>.stl; the .3mf gets them as parts of one object, each on its own tool.
+  parts="$(sed -n 's|^// *parts *= *||p' "$f" | head -1 | tr -d ' ')"
+  stls=""
+  if [[ -n "$parts" ]]; then
+    for pt in ${parts//,/ }; do
+      name="${pt%%:*}"; tool="${pt##*:}"
+      openscad -q -D "part=\"$name\"" -o "$out/${base}_$name.stl" "$f"
+      python3 "$here/check_stl.py" "$out/${base}_$name.stl"
+      stls+="${stls:+,}$out/${base}_$name.stl@$tool"
+    done
+    render=()   # preview mode keeps the part colours in the PNG
+  else
+    openscad -q -o "$out/$base.stl" "$f"
+    python3 "$here/check_stl.py" "$out/$base.stl"
+    stls="$out/$base.stl"; render=(--render)
+  fi
+  "${shot[@]}" -q "${render[@]}" --autocenter --viewall --imgsize=800,600 \
            --colorscheme=Tomorrow -o "$out/$base.png" "$f" 2>/dev/null || \
     echo "   (preview PNG skipped: no headless display)"
-  python3 "$here/check_stl.py" "$out/$base.stl"
   # PrusaSlicer project with settings: <base>.slicer.ini, else slicer.ini in the project folder
   ini="$dir/$base.slicer.ini"; [[ -f "$ini" ]] || ini="$dir/slicer.ini"; [[ -f "$ini" ]] || ini=-
   if command -v prusa-slicer >/dev/null; then
-    python3 "$here/make_3mf.py" "$out/$base.stl" "$ini" "$out/$base.3mf"
+    python3 "$here/make_3mf.py" "$stls" "$ini" "$out/$base.3mf"
   else
     echo "   (3mf skipped: prusa-slicer not installed)"
   fi
