@@ -11,7 +11,7 @@ shot=(openscad); [[ -z "${DISPLAY:-}" ]] && command -v xvfb-run >/dev/null && sh
 for f in "${files[@]}"; do
   dir="$(dirname "$f")"; base="$(basename "$f" .scad)"; out="$dir/out"; mkdir -p "$out"
   echo "== $f"
-  openscad -q -o "$out/$base.stl" "$f"
+  openscad -q --export-format binstl -o "$out/$base.stl" "$f"   # binary STL: ~5x smaller
   "${shot[@]}" -q --render --autocenter --viewall --imgsize=800,600 \
            --colorscheme=Tomorrow -o "$out/$base.png" "$f" 2>/dev/null || \
     echo "   (preview PNG skipped: no headless display)"

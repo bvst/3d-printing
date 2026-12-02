@@ -1,0 +1,3 @@
+# 90 MB even as binary STL (too big for GitHub). lithophane.3mf has the same mesh;
+# rebuild with scripts/build.sh to get the STL.
+out/lithophane.stl
