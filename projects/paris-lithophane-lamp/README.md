@@ -4,7 +4,7 @@
 
 Bildet fra Paris (Trocadéro, kyss foran Eiffeltårnet) som litofan: et tynt panel i hvit PLA som
 ser nesten blankt ut, men viser bildet i varme gråtoner når det lyser bakfra. Panelet står i en
-lyskasse med et LED-telys inni, og «Paris» er gravert i foten.
+lyskasse med et LED-telys inni, og «Paris 2018» er gravert i foten.
 
 ![Oversikt](out/overview.png)
 
@@ -56,7 +56,7 @@ scripts/build.sh projects/paris-lithophane-lamp
 | For mørkt totalt / ansikter druknet | `T_MAX` ned (2,6), eller `GAMMA` opp (1,2–1,4) |
 | Flatt, lite kontrast | `T_MAX` opp (3,2), eller `LOCAL_CONTRAST` opp |
 | Midten for lys / hjørnene for mørke i lampa | `COMP_MAX_MM` opp (0,8) |
-| Annen tekst i foten | `TEXT` i `_lamp.scad` (for eksempel `"Paris 2018"`) |
+| Annen tekst i foten | `TEXT` i `_lamp.scad` (nå `"Paris 2018"`) |
 
 ## Gjetninger som bør sjekkes
 | Verdi | Hvor | Gjetning | Slik måler du |

@@ -22,7 +22,7 @@ PED_WALL  = 2.4;          // wall of the tealight cup on the pedestal
 CUP_DEPTH = 4.0;
 CUP_CLEAR = 1.0;          // tealights vary: generous clearance in the cup
 CABLE_D   = 8.0;          // back hole for a USB LED cable (optional light source)
-TEXT      = "Paris";
+TEXT      = "Paris 2018";
 TEXT_FONT = "Liberation Serif:style=Italic";
 TEXT_SIZE = 7.5;
 TEXT_DEPTH = 0.8;
