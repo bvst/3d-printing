@@ -26,7 +26,7 @@ Parametric, measured, printable designs for three kinds of objects:
 lib/common.scad        tolerances (FIT_*), screw holes, nut traps, heat-set inserts, rounded boxes
 scripts/build.sh       render STL + PNG, run mesh checks
 scripts/check_stl.py   watertight / size / weight estimate
-scripts/make_3mf.py    STL + settings -> PrusaSlicer project (.3mf)
+scripts/make_3mf.py    STL(s) + settings -> PrusaSlicer project (.3mf); several STLs = one part per tool
 slicer/                Prusa XL presets for PLA / PETG / TPU
 templates/             measurement sheet
 projects/_template/    copy this to start a new project

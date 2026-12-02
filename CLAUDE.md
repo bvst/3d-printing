@@ -31,4 +31,6 @@ accessories that complement things the owner already has. See README.md for the 
   perimeters/fill_density/support_material). build.sh then writes `out/<part>.3mf` with all settings
   embedded (see slicer/README.md). Commit `out/*.stl` and `out/*.3mf` so they can be printed straight away.
 - The owner uses PrusaSlicer on a Mac: point them to the .3mf, not raw settings.
+- Two colours/materials: put `// tools: white red` in the .scad and draw each part when `part == "<name>"`;
+  build.sh writes `<base>_<name>.stl` per tool and one .3mf with part k on tool k (see projects/mamma-snowflake).
 - For a critical fit, also offer a small "fit test" part (just the mating feature) to print first.
