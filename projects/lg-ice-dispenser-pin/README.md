@@ -61,7 +61,7 @@ og print den endelige tappen i PETG. Passer to bokstaver halvveis, ta midt imell
 | Del | Materiale | Ark | Orientering | Support |
 |-----|-----------|-----|-------------|---------|
 | pin | PETG, 6 vegger, 100 % fyll | Teksturert PEI | Liggende, flaten opp (lagene går langs tappen) | Nei |
-| variants | PLA, 3 vegger, 10 % | Satin | Liggende som pin | Nei |
+| variants | PLA, 3 vegger, 10 %, 3 mm brim | Satin | Liggende som pin | Nei (brim mot lav heft) |
 | gauge | PLA, 3 vegger, 20 % | Satin | Flat | Nei |
 
 Hvorfor liggende: stående ville lagene gått på tvers ved D-trinnet, der originalen knakk.
