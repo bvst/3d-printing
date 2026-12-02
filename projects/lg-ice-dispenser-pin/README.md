@@ -46,6 +46,16 @@ Alle mål skaleres sammen, fordi målestokken fra bildet er det mest usikre.
 | D | 108 % | 22.5 | 13.3 | 44.1 | 24.0 | 10.3 | 5.0 | 72.7 |
 | E | 116 % | 24.1 | 14.3 | 47.3 | 25.8 | 11.0 | 5.3 | 78.1 |
 
+**Testsett 2, F–J (mindre)** – `out/variants_small.3mf` (PLA, ca. 25 min, 3 mm brim). A–E så for store ut.
+
+| Bokstav | Skala | Krage Ø | Skaft Ø | Skaft lengde | D-ende lengde | D-bredde | Tverrhull Ø | Total lengde |
+|---|---|---|---|---|---|---|---|---|
+| F | 50 % | 10.4 | 6.2 | 20.4 | 11.1 | 4.8 | 2.3 | 33.6 |
+| G | 57 % | 11.9 | 7.0 | 23.3 | 12.7 | 5.4 | 2.6 | 38.4 |
+| H | 64 % | 13.3 | 7.9 | 26.1 | 14.2 | 6.1 | 2.9 | 43.1 |
+| I | 71 % | 14.8 | 8.7 | 29.0 | 15.8 | 6.7 | 3.3 | 47.8 |
+| J | 78 % | 16.2 | 9.6 | 31.8 | 17.3 | 7.4 | 3.6 | 52.5 |
+
 (Skaft og D-ende blir i tillegg 0,2 mm smalere for glideklaring, tverrhullet kompenseres med `HOLE_COMP`.)
 Når en bokstav passer best: sett `s` i `pin.scad` til den skalaen, eller juster enkeltmålene i `_pin.scad`,
 og print den endelige tappen i PETG. Passer to bokstaver halvveis, ta midt imellom (f.eks. 0,96).
