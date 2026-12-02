@@ -2,12 +2,14 @@
 // All dimensions in millimetres.
 
 // ---- Printer / fit tolerances (tune once with a test print, then leave) ----
+// Calibrated 2026-12-02: Prusa XL+ 2T HF0.4, Generic PLA, projects/tolerance-test.
+// Values are TOTAL extra size (hole = part + FIT), not per side.
 NOZZLE       = 0.4;
 LAYER        = 0.2;
-FIT_PRESS    = 0.10;  // press fit: part is pushed in and stays
-FIT_SNUG     = 0.20;  // snug slide fit, no wobble
-FIT_LOOSE    = 0.40;  // moves freely (hinges, lids)
-HOLE_COMP    = 0.20;  // printed holes come out small; add this to diameter
+FIT_PRESS    = 0.10;  // press fit: pushed in, hard to pull out (0.1 goes fully in with force and holds)
+FIT_SNUG     = 0.25;  // snug slide fit, no wobble               (0.2 steady but tight, 0.3 slight play)
+FIT_LOOSE    = 0.35;  // moves freely (hinges, lids)             (0.3 slight play, 0.4 clearly loose)
+HOLE_COMP    = 0.30;  // printed holes come out small; add this to diameter (4 and 5 mm holes printed ~3.7/4.7: 4.0/5.0 drill won't pass, 3.5/4.5 pass with play)
 
 $fn = 64;
 
