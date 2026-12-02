@@ -1,6 +1,6 @@
 # Paris – litofan-lampe (gave)
 
-**Type:** accessory (gave)  **Status:** klar for testprint  **Printer:** Prusa XL+ 2T HF0.4
+**Type:** accessory (gave)  **Status:** testbit godkjent, print hele panelet  **Printer:** Prusa XL+ 2T HF0.4
 
 Bildet fra Paris (Trocadéro, kyss foran Eiffeltårnet) som litofan: et tynt panel i hvit PLA som
 ser nesten blankt ut, men viser bildet i varme gråtoner når det lyser bakfra. Panelet står i en
@@ -68,4 +68,4 @@ scripts/build.sh projects/paris-lithophane-lamp
 ## Print log
 | Dato | Versjon | Resultat | Endring til neste |
 |------|---------|----------|-------------------|
-| | v1 testbit | | |
+| 2026-12-02 | v1 testbit (hvit PLA, stående) | Tydelig og fint bilde mot lys bakfra i mørkt rom. Relieffet er skarpt. | Ingen endring, print hele panelet |
