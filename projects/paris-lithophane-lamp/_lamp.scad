@@ -3,8 +3,8 @@ include <../../lib/common.scad>
 include <_litho_dims.scad>
 
 // ---- Measured ----
-TEA_D     = 38.0;   // GUESS - verify: LED tealight diameter (standard is 38 mm; 36-39 seen)
-TEA_LED_H = 35.0;   // GUESS - verify: LED tealight, base -> middle of the "flame" bulb
+TEA_D     = 39.0;   // IKEA SKATGÅS LED tealight: 39 mm (product page) - verify with calipers
+TEA_LED_H = 20.0;   // IKEA SKATGÅS is 21 mm tall, LED in the top (no flame bulb) - verify
 
 // ---- Design ----
 PW        = PANEL_W;      // lithophane panel width = height (from make_heightmap.py)

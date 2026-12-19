@@ -20,7 +20,8 @@ filamentet, og det er derfor du skal printe testbiten først.
 | 3 | Lyskasse 137 × 74 × 140 mm | `out/lamp_box.3mf` | PLA (hvit gir mest lys) | Satin | bunnen ned | nei |
 | 4 | Lokk | `out/lamp_lid.3mf` | PLA, samme farge som kassen | Satin | oversiden ned (som i filen) | nei |
 
-Du må også ha **ett LED-telys** (Ø 38 mm, varmhvitt). Et med fjernkontroll eller timer er mest
+Du må også ha **ett LED-telys**. Kassen er tilpasset IKEA SKATGÅS (Ø 39 mm, 21 mm høyt, oppladbart).
+SKATGÅS-refillen (4 stk.) lades bare på laderen i SKATGÅS-settet. Ellers fungerer et LED-telys med fjernkontroll eller timer, og det er mest
 praktisk. Velg gjerne et som lyser jevnt, ikke flimrer.
 
 Utskriftsinnstillinger for panelet ligger i .3mf-filen: 0,12 mm lag, 100 % fyll, lav fart og
@@ -61,8 +62,8 @@ scripts/build.sh projects/paris-lithophane-lamp
 ## Gjetninger som bør sjekkes
 | Verdi | Hvor | Gjetning | Slik måler du |
 |---|---|---|---|
-| `TEA_D` | `_lamp.scad` | 38 mm | Diameteren på LED-telyset (skyvelære). Koppen har 1 mm klaring. |
-| `TEA_LED_H` | `_lamp.scad` | 35 mm | Fra bunnen av telyset til midten av «flammen». Avgjør at lyset treffer midt på bildet. |
+| `TEA_D` | `_lamp.scad` | 39 mm (SKATGÅS, IKEA-siden) | Diameteren på LED-telyset (skyvelære). Koppen har 1 mm klaring. |
+| `TEA_LED_H` | `_lamp.scad` | 20 mm (SKATGÅS er 21 mm høyt) | Fra bunnen av telyset til lyspunktet. Avgjør at lyset treffer midt på bildet. |
 | `COMP_MAX_MM` | `make_heightmap.py` | 0,5 mm | Se tabellen over, og juster etter at du har sett panelet tent. |
 
 ## Print log
