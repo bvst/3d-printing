@@ -16,13 +16,18 @@ med teksten «BESTE PAPPA I GALAKSEN». Skipet står 15° med nesa opp og kan l�
 
 Åpne .3mf-filene i PrusaSlicer → Slice → print. 0,2 mm lag, 3 vegger, 15 % infill (ligger i filene).
 
-## Farger (forslag)
-- `all_parts.3mf` gir alt i én farge i én print (206 × 218 mm). Vil du ha ulike farger per del, bruk de tre
-  separate filene – et verktøybytte ved en laghøyde gjelder alle delene på plata.
-- Kule + armer: grå. Vinger og sokkel: svart.
-- **Tofargede vinger** (svarte paneler, grå ramme): i PrusaSlicer, dra i lag-slideren til høyre til
-  **2,40 mm**, høyreklikk på «+» → *Change extruder* → verktøy 2. Da printes ribbene i farge nr. 2.
-- **Tekst i annen farge**: samme triks på sokkelen ved **5,00 mm** (da får også stolpen farge nr. 2).
+## Farger (eieren har hvit, svart, rød, blå)
+| Print | Fil | Verktøy 1 | Verktøy 2 | Verktøybytte i PrusaSlicer |
+|-------|-----|-----------|-----------|----------------------------|
+| 1 Vinger | `out/wings.3mf` | svart (paneler) | hvit (ramme + nav) | ved **2,60 mm** → verktøy 2 |
+| 2 Sokkel | `out/stand.3mf` | svart | rød (tekst) | ved **5,20 mm** → verktøy 2, ved **6,00 mm** → verktøy 1 |
+| 3 Kule + armer | `out/body.3mf` | hvit | – | ingen |
+
+- Slik legger du inn byttet: Slice, dra lag-slideren til høyre til høyden over, høyreklikk på «+»
+  → *Change extruder* → velg verktøy. Slice på nytt.
+- Sokkelen får en tynn rød ring (0,8 mm) nederst på stolpen, i samme høyde som teksten.
+- `all_parts.3mf` gir alt i én farge i én print (206 × 218 mm). Et verktøybytte ved en laghøyde gjelder
+  alle delene på plata, derfor separate filer for farger.
 
 ## Montering
 1. Klipp to biter filament (1,75 mm) på **9 mm** – de er styrepinner mellom kulehalvdelene.
