@@ -12,10 +12,13 @@ med teksten «BESTE PAPPA I GALAKSEN». Skipet står 15° med nesa opp og kan l�
 | Kule + armer | `out/body.3mf` | 2 halvdeler | PLA | Satin | deleflaten ned, armen opp | nei |
 | Vinger | `out/wings.3mf` | 2 | PLA | Satin | innsiden ned, ribbene opp | nei |
 | Sokkel | `out/stand.3mf` | 1 | PLA | Satin | flatt | nei |
+| **Alt på én plate (én farge)** | `out/all_parts.3mf` | alle 5 delene | PLA | Satin | som over | nei |
 
 Åpne .3mf-filene i PrusaSlicer → Slice → print. 0,2 mm lag, 3 vegger, 15 % infill (ligger i filene).
 
 ## Farger (forslag)
+- `all_parts.3mf` gir alt i én farge i én print (206 × 218 mm). Vil du ha ulike farger per del, bruk de tre
+  separate filene – et verktøybytte ved en laghøyde gjelder alle delene på plata.
 - Kule + armer: grå. Vinger og sokkel: svart.
 - **Tofargede vinger** (svarte paneler, grå ramme): i PrusaSlicer, dra i lag-slideren til høyre til
   **2,40 mm**, høyreklikk på «+» → *Change extruder* → verktøy 2. Da printes ribbene i farge nr. 2.
