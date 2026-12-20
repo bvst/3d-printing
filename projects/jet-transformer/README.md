@@ -2,13 +2,15 @@
 
 **Type:** accessory (toy)  **Status:** test print  **Material:** PLA body + PETG axles  **Printer:** Prusa XL+ 2T HF0.4
 
-| Robot (143 mm tall) | Jet (179 mm long, 172 mm wingspan) |
+| Robot (143 mm tall) | Jet (179 mm long, 176 mm wingspan) |
 |---|---|
 | ![robot](out/preview_robot.png) | ![jet](out/preview_jet.png) |
 
 ## Goal
 An original, chunky robot that turns into a jet, for a child (3+) to play with.
 No glue, no screws, no supports.
+
+Fixed details, no loose parts: an engine pod on each wing, a missile on each wingtip, a blaster on each forearm.
 
 Ten joints: head turns, nose cone flips, 2 shoulders, 2 elbows, 2 hips, 2 knees.
 Elbows and knees bend one way (about 95 deg) and stop dead when straight, so the robot can stand.

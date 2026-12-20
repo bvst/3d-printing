@@ -41,6 +41,13 @@ WING_SPAN = 66;     // per side, outside the torso
 WING_ROOT = [3, 30];   // trailing / leading edge y at the root
 WING_TIP  = [-12, 2];  // trailing / leading edge y at the tip
 
+// ---------- Design choices: engines and weapons (all fixed, no loose parts) ----
+ENGINE   = [11, 12, 32];   // wing engine pod: width, height, length
+ENGINE_X = 48;             // pod centre, outside the arm's reach
+ENGINE_Y = 26;             // pod front (intake)
+MISSILE  = [5, 5.5, 24];   // wingtip missile: width, height, length
+BLASTER  = [3.9, 17];      // forearm blaster: barrel height, length (longer and it blocks the elbow)
+
 // ---------- Design choices: nose ---------------------------------
 TAB_T     = 4;      // hinge tab thickness
 NOSE_W    = NECK_W + 2 * PLAY + 2 * TAB_T;
@@ -118,6 +125,12 @@ module rod_seat(w, y, z) {
             circle(d = ROD_D + c);
             square([ROD_D + 2, ROD_FLAT + c], center = true);
         }
+}
+
+// Round-topped bar standing on the bed, running from y = 0 towards -y (prints without support).
+module tunnel(w, h, len) rotate([90, 0, 0]) linear_extrude(len) {
+    translate([-w / 2, 0]) square([w, h - w / 2]);
+    translate([0, h - w / 2]) circle(d = w);
 }
 
 // Swing something about the nose hinge. 0 = jet, 180 = folded onto the chest (robot).
@@ -214,6 +227,20 @@ module torso() {
                 linear_extrude(WING_T / 2) wing_2d();
                 linear_extrude(WING_T) offset(delta = -WING_T / 2) wing_2d();
             }
+            for (s = [-1, 1]) scale([s, 1, 1]) {
+                // engine pod on top of the wing, tapered exhaust
+                translate([ENGINE_X, ENGINE_Y, 0]) tunnel(ENGINE[0], ENGINE[1], ENGINE[2]);
+                hull() {
+                    translate([ENGINE_X, ENGINE_Y - ENGINE[2] + 0.01, 0]) tunnel(ENGINE[0], ENGINE[1], 0.02);
+                    translate([ENGINE_X, ENGINE_Y - ENGINE[2] - 5, 0]) tunnel(ENGINE[0] - 3, ENGINE[1] - 2.5, 0.02);
+                }
+                // wingtip missile, blunt nose
+                translate([TORSO_W / 2 + WING_SPAN - 0.5, 10, 0]) {
+                    tunnel(MISSILE[0], MISSILE[1], MISSILE[2]);
+                    hull() { tunnel(MISSILE[0], MISSILE[1], 0.02); translate([0, 4, 0]) tunnel(MISSILE[0] - 2, MISSILE[1] - 2, 0.02); }
+                    translate([0, -MISSILE[2] + 5, 0]) tunnel(MISSILE[0] + 2.4, 2.4, 4);   // tail fins
+                }
+            }
             // collar block + hinge barrel
             translate([-NECK_W / 2, TORSO_H - 1, 0]) cube([NECK_W, HINGE_Y + RING_R - TORSO_H + 1, HINGE_Z]);
             translate([0, HINGE_Y, HINGE_Z]) rotate([0, 90, 0]) cylinder(r = RING_R, h = NECK_W, center = true);
@@ -230,6 +257,13 @@ module torso() {
         translate([0, COLLAR_TOP + 0.01, NECK_Z]) rotate([90, 0, 0]) hole(ROD_D + JOINT_FIT, NECK_LEN + 1);
         translate([-ROD_D / 2 - LIP - 1.2, COLLAR_TOP - NECK_LEN - LIP_LEN - 1.2, -0.01])
             cube([ROD_D + 2 * LIP + 2.4, LIP_LEN + 1.2, NECK_Z + ROD_D / 2 + 0.6]);
+        for (s = [-1, 1]) scale([s, 1, 1]) {
+            // engine intake and exhaust
+            translate([ENGINE_X, ENGINE_Y + 0.01, ENGINE[1] - ENGINE[0] / 2]) rotate([90, 0, 0]) cylinder(d1 = ENGINE[0] - 3, d2 = 3, h = 5);
+            translate([ENGINE_X, ENGINE_Y - ENGINE[2] - 5.01, ENGINE[1] - ENGINE[0] / 2 - 1.2]) rotate([-90, 0, 0]) cylinder(d1 = 5, d2 = 3, h = 3);
+            // band around the pod
+            translate([ENGINE_X - ENGINE[0] / 2 - 1, ENGINE_Y - 9, ENGINE[1] - 0.6]) cube([ENGINE[0] + 2, 1, 2]);
+        }
         // vents on the lower chest
         for (s = [-1, 1], i = [0 : 2]) translate([s * 13.5 - 3, 4 + i * 3, TORSO_D - 0.8]) cube([6, 1.2, 2]);
         // pocket that swallows the canopy when the nose lies on the chest
@@ -323,12 +357,20 @@ module forearm() {
                 translate([end + 2, SH_Z - ARM_R]) square([step - end - 2, ARM_D]);
                 translate([end, SH_Z - ARM_R - 0.4]) round2d(2) square(FIST);
             }
+            // blaster: along the front of the forearm, muzzle past the fist
+            translate([xo, 0, 0]) yz_extrude(half_w(ARM_W)) {
+                top = SH_Z - ARM_R - 0.4 + FIST[1];
+                translate([end - 5, top - 0.01]) square([BLASTER[1], BLASTER[0]]);
+                translate([end + 6, top + BLASTER[0] - 0.01]) square([4, 1.5]);    // sight
+            }
             translate([xo, 0, 0]) yz_extrude(half_w(ARM_W)) {
                 lap_end(ELBOW_Y, SH_Z, ARM_R, 1, -1);
                 translate([step - 0.5, SH_Z - ARM_R]) square([ELBOW_Y - step + 0.5, ARM_D]);
             }
         }
         limb_hole(ARM_X0, ARM_W, ELBOW_Y, SH_Z);
+        // muzzle
+        translate([xo + half_w(ARM_W) / 2, end - 5.01, SH_Z - ARM_R - 0.4 + FIST[1] + BLASTER[0] / 2]) rotate([-90, 0, 0]) cylinder(d = 2.4, h = 5, $fn = 20);
         // wrist line + finger lines
         translate([ARM_X0 - 1, end + FIST[0] + 1.5, SH_Z + ARM_R - 0.8]) cube([ARM_W + 2, 1, 2]);
         for (i = [1 : 3]) translate([ARM_X0 + i * ARM_W / 4 - 0.4, end - 1, SH_Z + 2]) cube([0.8, 1.8, FIST[1]]);
