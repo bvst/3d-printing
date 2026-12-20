@@ -19,7 +19,7 @@ med teksten «BESTE PAPPA I GALAKSEN». Skipet står 15° med nesa opp og kan l�
 ## Farger (eieren har hvit, svart, rød, blå)
 | Print | Fil | Verktøy 1 | Verktøy 2 | Verktøybytte (ligger i filen) |
 |-------|-----|-----------|-----------|-------------------------------|
-| 1 Vinger | `out/wings.3mf` | svart (paneler) | hvit (ramme + nav) | ved 2,60 mm → verktøy 2 |
+| 1 Vinger | `out/wings.3mf` | hvit (ramme + nav) | svart (paneler) | starter på verktøy 2, ved 2,60 mm → verktøy 1 |
 | 2 Sokkel | `out/stand.3mf` | svart | rød (tekst) | ved 5,20 mm → verktøy 2, ved 6,00 mm → verktøy 1 |
 | 3 Kule + armer | `out/body.3mf` | hvit | – | ingen |
 
