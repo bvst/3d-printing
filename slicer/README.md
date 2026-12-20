@@ -14,6 +14,8 @@ Overrides show as "(modified)" in PrusaSlicer; that is expected.
 
 Two colours by height: a line `# tool_change = 2.6:2, 6.0:1` in the project's slicer.ini embeds
 "Change extruder" at those layer heights (tool 2 from the layer topping at 2.6 mm, tool 1 again from 6.0).
+`# start_tool = 2` starts the part on tool 2. The wipe tower is placed 20 mm behind the part automatically
+(`# wipe_tower = x,y` overrides; PrusaSlicer >= 2.9 reads it from `Metadata/Prusa_Slicer_wipe_tower_information.xml`).
 Set `extruder_colour` / `filament_colour` (`#hex;#hex`) so the preview shows the real colours.
 
 Refresh after Prusa updates its profiles:
