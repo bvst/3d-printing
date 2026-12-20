@@ -20,11 +20,29 @@ PLAY      = 0.3;    // sideways gap between moving parts
 RING_WALL = 2.4;    // material around a limb hole
 RING_R    = (ROD_D + JOINT_FIT + HOLE_COMP) / 2 + RING_WALL;   // outer radius of a joint eye
 
+// Ball joints (shoulders, hips): solid balls on the ends of a PETG bar through the body;
+// the socket is a split clamp ring in the upper arm / thigh (PETG too: it is the part that flexes).
+BALL_D    = 10;
+BALL_FIT  = 0.10;   // GUESS - verify with fit_test_ball: socket sphere = BALL_D + this. Smaller = stiffer joint
+BALL_LIP  = 0.30;   // how much smaller (per side) the socket mouth is than the ball
+BAR_W     = BALL_D; // bar through the body: as wide as the ball so the ball passes through the seat
+BAR_T     = 7;      // bar thickness = print height; the ball is flattened to this
+BAR_FIT   = 0.30;   // GUESS - verify: bar seat clearance (tight slide, the bar must not wander sideways)
+NECK      = [5.5, 2];   // ball neck: width, corner chamfer
+SOCKET_WALL = 2.6;
+SOCKET_SLOT = 1.6;  // split in the clamp ring
+ARM_GAP   = 4;      // gap body-arm: lets the arm swing ~35 deg out to the side
+LEG_GAP   = 3;      // gap pelvis-leg: ~27 deg
+SOCKET_RS = (BALL_D + BALL_FIT + HOLE_COMP) / 2;            // socket sphere radius as modelled
+MOUTH_D   = BALL_D - 2 * BALL_LIP + HOLE_COMP;              // socket mouth as modelled
+BALL_IN   = sqrt(pow(SOCKET_RS, 2) - pow(MOUTH_D / 2, 2));  // ball centre this far inside the limb's inner face
+SOCKET_R  = SOCKET_RS + SOCKET_WALL;                        // outer radius of the clamp ring
+
 // ---------- Design choices: body ---------------------------------
 TORSO_W = 40;  TORSO_H = 44;  TORSO_D = 20;
 SH_Y    = TORSO_H - 8;  SH_Z = 11.5;              // shoulder axis (high enough that a bent elbow clears the wing)
-HIP_Y   = -8;           HIP_Z = TORSO_D / 2;      // hip axis
-PELVIS_W = 14;
+HIP_Y   = -12;          HIP_Z = TORSO_D / 2;      // hip axis
+PELVIS_W = 10;
 
 NECK_W   = 22;                                     // collar block that carries the nose hinge
 HINGE_Y  = TORSO_H + RING_R + 0.5;                 // nose hinge axis: just above the shoulders ...
@@ -43,7 +61,7 @@ WING_TIP  = [-12, 2];  // trailing / leading edge y at the tip
 
 // ---------- Design choices: engines and weapons (all fixed, no loose parts) ----
 ENGINE   = [11, 12, 32];   // wing engine pod: width, height, length
-ENGINE_X = 48;             // pod centre, outside the arm's reach
+ENGINE_X = 60;             // pod centre: a hanging arm can still swing ~20 deg out before it touches
 ENGINE_Y = 26;             // pod front (intake)
 MISSILE  = [5, 5.5, 24];   // wingtip missile: width, height, length
 BLASTER  = [3.9, 17];      // forearm blaster: barrel height, length (longer and it blocks the elbow)
@@ -60,7 +78,7 @@ TIP_R     = 4;      // blunt tip - child safe
 CANOPY    = [6, 12, 3.2];   // half width, half length, height above the nose
 
 // ---------- Design choices: limbs --------------------------------
-LEG_W  = TORSO_W / 2 - PELVIS_W / 2 - PLAY;
+LEG_W  = 12.7;
 ARM_W  = LEG_W;   // same as the leg, so elbows and knees share one rivet
 ARM_D  = 12;  ARM_LEN = 42;  FIST = [13, 14];   // fist: length, depth
 PAD    = 2;       // shoulder armour, extra thickness on the outside
@@ -127,6 +145,41 @@ module rod_seat(w, y, z) {
         }
 }
 
+// Seat for a ball bar through the body along x. Flat roof = clean bridge.
+module bar_seat(w, y, z) translate([0, y, z])
+    cube([w + 0.02, BAR_W + BAR_FIT + HOLE_COMP, BAR_T + BAR_FIT + HOLE_COMP], center = true);
+
+// Ball bar: lying on its flat, along x, centred. mid = body width, gap = body-to-limb gap.
+module ball_bar(mid, gap) translate([0, 0, BAR_T / 2]) {
+    xc = mid / 2 + gap + BALL_IN;
+    cube([mid, BAR_W, BAR_T], center = true);
+    for (s = [-1, 1]) scale([s, 1, 1]) {
+        translate([mid / 2 - 0.01, 0, 0]) rotate([90, 0, 90]) linear_extrude(xc - mid / 2)
+            polygon([for (q = [[1, 1], [-1, 1], [-1, -1], [1, -1]], k = [0, 1])
+                let (a = (q[0] * q[1] > 0) ? k : 1 - k)
+                [q[0] * (NECK[0] / 2 - a * NECK[1] / 2), q[1] * (BAR_T / 2 - (1 - a) * NECK[1] / 2)]]);
+        translate([xc, 0, 0]) intersection() {
+            sphere(d = BALL_D, $fn = 64);
+            cube([2 * BALL_D, 2 * BALL_D, BAR_T], center = true);
+        }
+    }
+}
+module shoulder_bar() ball_bar(TORSO_W, ARM_GAP);
+module hip_bar()      ball_bar(PELVIS_W, LEG_GAP);
+
+// Socket cut into a limb whose inner face is x = x0: sphere, through bore, and the split (towards +y).
+module socket_cut(x0, w, y, z, fit = BALL_FIT) {
+    rs = (BALL_D + fit + HOLE_COMP) / 2;
+    inn = sqrt(pow(rs, 2) - pow(MOUTH_D / 2, 2));
+    translate([x0, y, z]) {
+        translate([inn, 0, 0]) sphere(r = rs, $fn = 64);
+        translate([-0.01, 0, 0]) rotate([0, 90, 0]) cylinder(d = MOUTH_D, h = inn);
+        translate([-0.01, 0, 0]) rotate([0, 90, 0]) cylinder(d1 = MOUTH_D + 0.8, d2 = MOUTH_D, h = 0.4);   // elephant foot
+        translate([inn, 0, 0]) rotate([0, 90, 0]) cylinder(d = MOUTH_D + 0.2, h = w);                      // bore to the outside
+        translate([-1, 0, -SOCKET_SLOT / 2]) cube([w + 2, SOCKET_R + 3, SOCKET_SLOT]);
+    }
+}
+
 // Round-topped bar standing on the bed, running from y = 0 towards -y (prints without support).
 module tunnel(w, h, len) rotate([90, 0, 0]) linear_extrude(len) {
     translate([-w / 2, 0]) square([w, h - w / 2]);
@@ -156,7 +209,6 @@ module rod(mid, grip) {
         }
     }
 }
-module shoulder_rod() rod(TORSO_W, ARM_W + PAD);
 // Elbow / knee rivet: countersunk head, snap lip at the other end. Lying on its flat, along +x.
 module rivet(grip = LEG_W) translate([0, 0, ROD_FLAT / 2]) difference() {
     union() {
@@ -168,7 +220,6 @@ module rivet(grip = LEG_W) translate([0, 0, ROD_FLAT / 2]) difference() {
     }
     snap_slit(grip + PLAY, grip - 1.5);
 }
-module hip_rod()      rod(PELVIS_W, LEG_W);
 module nose_rod()     rod(NECK_W, TAB_T);
 
 // ---------- Canopy (on the nose; also used to cut its pocket in the chest) ----------
@@ -245,13 +296,11 @@ module torso() {
             translate([-NECK_W / 2, TORSO_H - 1, 0]) cube([NECK_W, HINGE_Y + RING_R - TORSO_H + 1, HINGE_Z]);
             translate([0, HINGE_Y, HINGE_Z]) rotate([0, 90, 0]) cylinder(r = RING_R, h = NECK_W, center = true);
             // pelvis
-            translate([-PELVIS_W / 2, 0, 0]) yz_extrude(PELVIS_W) hull() {
-                translate([HIP_Y, HIP_Z]) circle(r = LEG_D / 2);
-                translate([-1, HIP_Z - LEG_D / 2]) square([2, LEG_D]);
-            }
+            translate([-PELVIS_W / 2, 0, 0]) yz_extrude(PELVIS_W)
+                translate([HIP_Y - 8, HIP_Z - 8]) round2d(3) square([9 - HIP_Y, 16]);
         }
-        rod_seat(TORSO_W, SH_Y, SH_Z);
-        rod_seat(PELVIS_W, HIP_Y, HIP_Z);
+        bar_seat(TORSO_W, SH_Y, SH_Z);
+        bar_seat(PELVIS_W, HIP_Y, HIP_Z);
         rod_seat(NECK_W, HINGE_Y, HINGE_Z);
         // neck: round hole for the head's pin, and a pocket (open to the back) where its lip snaps in
         translate([0, COLLAR_TOP + 0.01, NECK_Z]) rotate([90, 0, 0]) hole(ROD_D + JOINT_FIT, NECK_LEN + 1);
@@ -315,8 +364,8 @@ module nose() {
 // ---------- Arms (right side; mirror for the left) -----------------
 // Lap joints: the upper part keeps the inner half, the lower part the outer half.
 function half_w(w) = (w - HALF_GAP) / 2;
-ARM_X0 = TORSO_W / 2 + PLAY;
-LEG_X0 = PELVIS_W / 2 + PLAY;
+ARM_X0 = TORSO_W / 2 + ARM_GAP;
+LEG_X0 = PELVIS_W / 2 + LEG_GAP;
 ARM_R  = ARM_D / 2;
 LEG_R  = LEG_D / 2;
 
@@ -325,12 +374,12 @@ module upper_arm() {
     difference() {
         union() {
             translate([ARM_X0, 0, 0]) yz_extrude(ARM_W) hull() {
-                translate([SH_Y, SH_Z]) circle(r = RING_R + 0.3);
+                translate([SH_Y, SH_Z]) circle(r = SOCKET_R);
                 translate([step, SH_Z - ARM_R]) square([1, ARM_D]);
             }
             // shoulder armour
             translate([ARM_X0 + ARM_W - 0.01, 0, 0]) yz_extrude(PAD) hull() {
-                translate([SH_Y, SH_Z]) circle(r = RING_R + 0.3);
+                translate([SH_Y, SH_Z]) circle(r = SOCKET_R);
                 translate([SH_Y - 9, SH_Z - ARM_R + 1.5]) square([1, ARM_D - 3]);
             }
             // tongue (inner half): elbow bends forward only
@@ -339,11 +388,11 @@ module upper_arm() {
                 translate([ELBOW_Y, SH_Z - ARM_R]) square([step - ELBOW_Y + 0.5, ARM_D]);
             }
         }
-        limb_hole(ARM_X0, ARM_W + PAD, SH_Y, SH_Z);
+        socket_cut(ARM_X0, ARM_W + PAD, SH_Y, SH_Z);
         limb_hole(ARM_X0, ARM_W, ELBOW_Y, SH_Z);
         csk_hole(ARM_X0, ELBOW_Y, SH_Z);
         // armour lines
-        for (i = [0, 1]) translate([ARM_X0 + ARM_W + PAD - 0.6, SH_Y - 7 + i * 2.2, SH_Z - 3]) cube([1, 1, 6]);
+        for (i = [0, 1]) translate([ARM_X0 + ARM_W + PAD - 0.6, SH_Y - 10.5 + i * 2.2, SH_Z - 3]) cube([1, 1, 6]);
     }
 }
 
@@ -392,7 +441,7 @@ module thigh() {
                 translate([KNEE_Y, HIP_Z - LEG_R]) square([step - KNEE_Y + 0.5, LEG_D]);
             }
         }
-        limb_hole(LEG_X0, LEG_W, HIP_Y, HIP_Z);
+        socket_cut(LEG_X0, LEG_W, HIP_Y, HIP_Z);
         limb_hole(LEG_X0, LEG_W, KNEE_Y, HIP_Z);
         csk_hole(LEG_X0, KNEE_Y, HIP_Z);
         for (i = [0, 1]) translate([LEG_X0 - 1, HIP_Y - 9 - i * 2.4, HIP_Z + LEG_R - 0.8]) cube([LEG_W + 2, 1, 2]);

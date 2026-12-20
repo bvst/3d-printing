@@ -1,6 +1,6 @@
 # Jet transformer (robot <-> jet plane)
 
-**Type:** accessory (toy)  **Status:** test print  **Material:** PLA body + PETG axles  **Printer:** Prusa XL+ 2T HF0.4
+**Type:** accessory (toy)  **Status:** test print  **Material:** PLA body + PETG joint parts  **Printer:** Prusa XL+ 2T HF0.4
 
 | Robot (143 mm tall) | Jet (179 mm long, 176 mm wingspan) |
 |---|---|
@@ -12,8 +12,10 @@ No glue, no screws, no supports.
 
 Fixed details, no loose parts: an engine pod on each wing, a missile on each wingtip, a blaster on each forearm.
 
-Ten joints: head turns, nose cone flips, 2 shoulders, 2 elbows, 2 hips, 2 knees.
-Elbows and knees bend one way (about 95 deg) and stop dead when straight, so the robot can stand.
+Ten joints:
+- **Ball joints** in shoulders and hips: turn all the way round, swing out to the side (arms 25-35 deg, legs ~25 deg) and twist a little.
+- **Hinges** in elbows and knees: bend one way (about 95 deg) and stop dead when straight, so the robot can stand.
+- Head turns all the way round; the nose cone flips 180 deg.
 
 Robot -> jet:
 1. Turn the head to face forward, then swing the nose cone up off the chest and over the head.
@@ -23,54 +25,65 @@ Robot -> jet:
 ## Parts (`_parts.scad`, all dimensions at the top)
 | Plate | Material | Parts |
 |---|---|---|
-| `out/plate_color1.3mf` | PLA, colour 1 | torso with wings, 2 upper arms, 2 shins/feet |
-| `out/plate_color2.3mf` | PLA, colour 2 | nose cone, head, 2 forearms, 2 thighs |
-| `out/plate_axles.3mf`  | PETG (black) | 3 axles (shoulder 76 mm, hip 47 mm, nose 37 mm), 4 rivets (elbows, knees) |
-| `out/fit_test.3mf`     | PLA | bar with three test holes |
+| `out/fit_test_ball.3mf` | PETG | short ball bar + three test sockets |
+| `out/plate_petg.3mf`   | PETG (black) | shoulder ball bar, hip ball bar, nose axle, 4 rivets, 2 upper arms, 2 thighs |
+| `out/fit_test.3mf`     | PLA | bar with three test holes for the rivets and the nose axle |
+| `out/plate_color1.3mf` | PLA, colour 1 | torso with wings, engines and missiles; 2 shins/feet |
+| `out/plate_color2.3mf` | PLA, colour 2 | nose cone, head, 2 forearms with blasters |
 
-Why two materials: the axle ends are split and must squeeze together to snap a limb on. PETG bends
-there; PLA is stiffer and more brittle and can crack. Everything else is fine (and crisper) in PLA.
+Why two materials: every joint has one part that must flex when it is snapped together - the split
+clamp ring around a ball, the split end of an axle or rivet. PETG bends there; PLA is stiffer and more
+brittle and cracks or goes slack. So all flexing parts are PETG, and that is why the upper arms and
+thighs (the sockets) are PETG too. Everything else is fine, and crisper, in PLA.
 
-Joints: an axle is flatted so it cannot turn in the body; the limbs turn on its round sides and are
-held by the snap lip. Elbows and knees are lap joints held by a rivet with a countersunk head.
-The head has its own snap pin.
+How the ball joint is built so it does not break: the balls are solid ends of a bar that goes right
+through the body and prints lying down, so the layers run along the ball's neck instead of across it.
+The socket is a ring that is split at the top and prints flat, so it opens like a clamp, in the plane of the layers.
 
 ## Print order
-1. `plate_axles.3mf` (PETG, **Textured** sheet). Do not rotate the parts: they must lie on their flats.
-2. `fit_test.3mf` (PLA, **Satin** sheet). Push an axle end and a rivet through the three holes
+1. `fit_test_ball.3mf` (PETG, **Textured** sheet). Pop the ball into the three sockets (1 / 2 / 3 notches =
+   `BALL_FIT` 0.00 / 0.10 / 0.20). The right one holds a pose but still moves without force. If that is not
+   socket 2, change `BALL_FIT` in `_parts.scad` and rebuild before the next step.
+2. `plate_petg.3mf` (PETG, Textured sheet). Do not rotate the parts.
+3. `fit_test.3mf` (PLA, **Satin** sheet). Push the nose axle and a rivet through the three holes
    (1 / 2 / 3 notches = `JOINT_FIT` 0.10 / 0.20 / 0.30). The right hole clicks on and turns stiffly but
-   smoothly. If that is not hole 2, change `JOINT_FIT` in `_parts.scad` and run
-   `scripts/build.sh projects/jet-transformer` before printing the body.
-3. `plate_color1.3mf` and `plate_color2.3mf` (PLA, Satin sheet), each in its own colour.
-   With both heads loaded you can also import one plate into the other and give its parts extruder 2.
+   smoothly. If that is not hole 2, change `JOINT_FIT` and rebuild before printing the body.
+   Rebuild = `scripts/build.sh projects/jet-transformer`.
+4. `plate_color1.3mf` and `plate_color2.3mf` (PLA, Satin sheet), each in its own colour.
 
 - Orientation: as laid out on the plates
-- Layer height / walls / infill: 0.2 mm / 3 / 20 % (axles: 4 walls, 100 %)
+- Layer height / walls / infill: 0.2 mm / 3 / 20 % (PETG plate: 4 walls, 100 %)
 - Supports: none
 
 ## Assembly
 1. Elbows: lay a forearm tongue against an upper-arm tongue, push a rivet in from the inside (the
    countersunk side) until it clicks on the outside. Knees the same: thigh + shin.
-   Left and right parts are mirrored: the shoulder armour, the tail fins and the rivet clicks face outwards.
-2. Push the long axle through the shoulders, the medium one through the pelvis, the short one through the collar.
-3. Squeeze an axle end and push the limb on until it clicks. Arms: fist forward. Legs: toe forward.
-4. Nose: lay it on the chest, tip down, canopy into the chest pocket, then click both tabs onto the collar axle.
+   Left and right parts are mirrored: shoulder armour, blasters and tail fins face outwards.
+2. Push the long ball bar through the shoulders and the short one through the pelvis (tight slide), centred.
+3. Press each socket onto its ball until it pops in. Arms: fist forward. Legs: toe forward.
+   The split in the socket points up.
+4. Push the nose axle through the collar. Lay the nose on the chest, tip down, canopy into the chest
+   pocket, and click both tabs onto the axle.
 5. Head: push its pin into the hole on top of the collar until it clicks.
-6. To take something off again: squeeze the split end with pliers and pull.
+6. A limb that is pulled hard pops off its ball instead of breaking - just press it back on.
 
 ## Guesses to verify
-- `JOINT_FIT = 0.20`: tolerances in `lib/common.scad` were calibrated PLA-in-PLA; a PETG axle in a PLA hole may
-  want 0.10 or 0.30. Use the fit test.
+- `BALL_FIT = 0.10`: how tightly the socket holds the ball. Use `fit_test_ball`.
+- `BAR_FIT = 0.30`: the ball bars should slide into the body with firm thumb pressure and stay put.
+  If a bar wanders sideways, lower it; if it will not go in, raise it.
+- `JOINT_FIT = 0.20`: rivets and nose axle. Use `fit_test`.
+- The head is PLA and keeps its turning pin (no ball): it has to fit inside the nose, and a PLA socket would crack.
 
 ## Safety
-Axles, rivets and the head are small parts if pulled off, and the toy has not been tested to any toy standard.
+Rivets, the nose axle and the head are small parts if pulled off, and the toy has not been tested to any toy standard.
 Not for children under 3; check now and then that everything still clicks on firmly.
 
 ## Checks done
 - Meshes solid; every part has a flat base and no overhang above ~48 deg.
-- Collision test in OpenSCAD, 219 poses: nose 0-180 deg against torso and head, head turned 0-180 deg,
-  shoulders 0-180 deg x elbows 0-120 deg, hips +/-90 deg x knees 0-120 deg. Only the intended stops touch
-  (elbow/knee past ~95 deg and past straight; legs folded behind the back).
+- Collision test in OpenSCAD, about 280 poses: nose 0-180 deg against torso and head; head turned 0-180 deg;
+  shoulders 0-180 deg x elbows 0-120 deg, and swung 0-35 deg out to the side; hips +/-90 deg x knees 0-120 deg,
+  and spread 0-27 deg. Only the intended stops touch: elbow/knee past ~95 deg and past straight, legs folded
+  behind the back, a hanging arm against the wing engine at ~30 deg, the ball necks at the end of their swing.
 - Not test printed yet.
 
 ## Print log
