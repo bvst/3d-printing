@@ -18,7 +18,7 @@ module at_rod(mid, grip, y, z) translate([0, y, z - ROD_FLAT / 2]) rod(mid, grip
 
 rotate([STAND, 0, 0]) {
     color(C1) torso();
-    color(C2) translate([0, 0, NECK_Z]) rotate([0, head_a, 0]) translate([0, 0, -NECK_Z]) head();
+    color(C3) translate([0, 0, NECK_Z]) rotate([0, head_a, 0]) translate([0, 0, -NECK_Z]) head();
     color(C2) about_hinge(nose_a) nose();
     for (i = [0, 1]) scale([i ? -1 : 1, 1, 1]) {
         swing(SH_Y, SH_Z, pick(arm_a, i)) {
