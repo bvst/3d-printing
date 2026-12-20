@@ -4,7 +4,7 @@
 include <_pin.scad>
 
 base_s   = 0.50;   // F fitted the round part (dad, Dec 2026)
-roll_pin = 2.8;    // GUESS - verify with splint_test.scad
+roll_pin = 2.8;    // test set as printed; splint_test showed 2.6 fits best
 variants = [["K", 0.0], ["L", 0.2], ["M", 0.4]];
 gap      = 5;
 

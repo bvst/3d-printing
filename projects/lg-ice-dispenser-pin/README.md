@@ -1,6 +1,6 @@
 # LG GR-L207QVSK – plasttapp på isdispenserens motorhus
 
-**Type:** repair  **Status:** measuring (mål estimert fra foto)
+**Type:** repair  **Status:** test print (F-størrelse + 2,6 mm splinthull, venter på K/L/M)
 **Material:** PETG (tapp), PLA (målelære)   **Printer:** Prusa XL+ 2T, HF 0.4
 
 ## Mål
@@ -71,7 +71,9 @@ og print den endelige tappen i PETG. Passer to bokstaver halvveis, ta midt imell
 | `out/splint_test.3mf` | Hull 2,2–3,2 mm: finn det minste hullet splinten går gjennom | ca. 9 min |
 | `out/variants_klm.3mf` | F-kropp med 2,8 mm tverrhull. K: D-ende som F, L: 0,2 mm tynnere, M: 0,4 mm tynnere | ca. 10 min |
 
-Neste steg: rengjør blokka, prøv K–M og splinten, og sett riktig `roll_pin` og `d_shrink`.
+- **Splint-test:** 2,6 mm passet best. `pin.scad` bruker nå F-størrelse (50 %) og 2,6 mm tverrhull.
+
+Neste steg: resultat fra K/L/M (går enden inn i blokka?) avgjør `d_shrink` i `pin.scad`.
 Deretter printes den endelige tappen i PETG.
 
 ## Utskriftstider (PrusaSlicer-estimat, pluss ca. 5 min oppvarming/kalibrering)
