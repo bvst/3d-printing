@@ -29,24 +29,28 @@ eps          = 0.01;
 
 // s scales every measured value (the photo scale is the big unknown); fit/fillets do not scale.
 // Pin along +X, D-flat facing up (+Z) so the cross hole prints vertical (round).
-module pin(s = 1, tag = "") {
+// hole_abs > 0: absolute cross-hole diameter (e.g. measured roll pin), else hole_d * s.
+// d_shrink: make only the D end this much thinner (it must pass through the keyed hole).
+module pin(s = 1, tag = "", hole_abs = 0, d_shrink = 0) {
     fd = flange_d * s;  ft = flange_t * s;  sd = shaft_d * s;  sl = shaft_len * s;
-    dl = d_len * s;     dw = d_width * s;   hd = hole_d * s;   he = hole_from_end * s;
+    dl = d_len * s;     dw = d_width * s;   hd = hole_abs > 0 ? hole_abs : hole_d * s;   he = hole_from_end * s;
     r  = (sd - fit) / 2;
-    fz = dw - fit - r;            // height of the D-flat above the axis
+    rd = r - d_shrink / 2;        // radius of the D end
+    zc = -d_shrink / 2;           // D end sits low so its bottom stays on the bed
+    fz = dw - fit - r - d_shrink; // height of the D-flat above the shaft axis
     xd = ft + sl;                 // start of the D-flat
     L  = xd + dl;
     zb = -r + bed_flat;           // bed plane
-    w  = 2 * sqrt(r*r - fz*fz);   // width of the flat
+    w  = 2 * sqrt(rd*rd - (fz-zc)*(fz-zc)); // width of the flat
     translate([0, 0, -zb]) difference() {
         union() {
             rotate([0, 90, 0]) cylinder(d = fd, h = ft + eps);
             translate([ft, 0, 0]) rotate([0, 90, 0]) cylinder(r = r, h = sl + eps);
             intersection() {
-                translate([xd, 0, 0]) rotate([0, 90, 0]) union() {
-                    cylinder(r = r, h = dl - tip_chamfer);
+                translate([xd, 0, zc]) rotate([0, 90, 0]) union() {
+                    cylinder(r = rd, h = dl - tip_chamfer);
                     translate([0, 0, dl - tip_chamfer])
-                        cylinder(r1 = r, r2 = r - tip_chamfer, h = tip_chamfer);
+                        cylinder(r1 = rd, r2 = rd - tip_chamfer, h = tip_chamfer);
                 }
                 translate([xd - eps, -r - 1, -r - 1]) cube([dl + 2*eps, 2*r + 2, fz + r + 1]);
             }
@@ -56,7 +60,7 @@ module pin(s = 1, tag = "") {
                         square(step_fillet);
                         translate([step_fillet, step_fillet]) circle(r = step_fillet, $fn = 32);
                     }
-                translate([xd - eps, 0, 0]) rotate([0, 90, 0]) cylinder(r = r, h = step_fillet + 2*eps);
+                translate([xd - eps, 0, zc]) rotate([0, 90, 0]) cylinder(r = rd, h = step_fillet + 2*eps);
             }
         }
         // flat bottom (flange cut on the same plane; it still cannot pass a shaft-size hole)

@@ -60,6 +60,20 @@ Alle mål skaleres sammen, fordi målestokken fra bildet er det mest usikre.
 Når en bokstav passer best: sett `s` i `pin.scad` til den skalaen, eller juster enkeltmålene i `_pin.scad`,
 og print den endelige tappen i PETG. Passer to bokstaver halvveis, ta midt imellom (f.eks. 0,96).
 
+## Tilbakemelding 20.12.2026 og testsett 3
+- **F (50 %) passet i den store runde delen.** Målestokken fra det første bildet var altså ca. dobbelt så stor som antatt.
+- F gikk **ikke inn i blokka**. Det sitter limrester fra et tidligere limforsøk i hullet, så det må rengjøres først
+  (aceton på bomullspinne for superlim, ikke bor eller fil i hullet med flaten).
+- **Splinten** (slisset fjærsplint, ca. 2–2,5 × 15–16 mm, anslått fra bilde) gikk ikke inn i tverrhullet på F (2,3 mm).
+
+| Fil | Hva | Tid |
+|---|---|---|
+| `out/splint_test.3mf` | Hull 2,2–3,2 mm: finn det minste hullet splinten går gjennom | ca. 9 min |
+| `out/variants_klm.3mf` | F-kropp med 2,8 mm tverrhull. K: D-ende som F, L: 0,2 mm tynnere, M: 0,4 mm tynnere | ca. 10 min |
+
+Neste steg: rengjør blokka, prøv K–M og splinten, og sett riktig `roll_pin` og `d_shrink`.
+Deretter printes den endelige tappen i PETG.
+
 ## Utskriftstider (PrusaSlicer-estimat, pluss ca. 5 min oppvarming/kalibrering)
 | Hva | PLA | PETG |
 |---|---|---|
