@@ -1,10 +1,10 @@
 // Fit-test set 3: F body (50 %) with a bigger cross hole for the roll pin, and a D end
 // that is 0 / 0.2 / 0.4 mm thinner in case it still will not enter the block.
-//   K = F, hole 2.8      L = F, hole 2.8, D end -0.2      M = F, hole 2.8, D end -0.4
+//   K = F, hole 2.6      L = F, hole 2.6, D end -0.2      M = F, hole 2.6, D end -0.4
 include <_pin.scad>
 
 base_s   = 0.50;   // F fitted the round part (dad, Dec 2026)
-roll_pin = 2.8;    // test set as printed; splint_test showed 2.6 fits best
+roll_pin = 2.6;    // splint_test: 2.6 fitted best (Dec 2026)
 variants = [["K", 0.0], ["L", 0.2], ["M", 0.4]];
 gap      = 5;
 

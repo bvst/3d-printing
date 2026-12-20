@@ -69,7 +69,7 @@ og print den endelige tappen i PETG. Passer to bokstaver halvveis, ta midt imell
 | Fil | Hva | Tid |
 |---|---|---|
 | `out/splint_test.3mf` | Hull 2,2–3,2 mm: finn det minste hullet splinten går gjennom | ca. 9 min |
-| `out/variants_klm.3mf` | F-kropp med 2,8 mm tverrhull. K: D-ende som F, L: 0,2 mm tynnere, M: 0,4 mm tynnere | ca. 10 min |
+| `out/variants_klm.3mf` | F-kropp med 2,6 mm tverrhull (fra splint-testen). K: D-ende som F, L: 0,2 mm tynnere, M: 0,4 mm tynnere | ca. 10 min |
 
 - **Splint-test:** 2,6 mm passet best. `pin.scad` bruker nå F-størrelse (50 %) og 2,6 mm tverrhull.
 
