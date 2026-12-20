@@ -12,6 +12,10 @@
 Open that file in PrusaSlicer → everything is already selected → **Slice** → **Send/Export**.
 Overrides show as "(modified)" in PrusaSlicer; that is expected.
 
+Two colours by height: a line `# tool_change = 2.6:2, 6.0:1` in the project's slicer.ini embeds
+"Change extruder" at those layer heights (tool 2 from the layer topping at 2.6 mm, tool 1 again from 6.0).
+Set `extruder_colour` / `filament_colour` (`#hex;#hex`) so the preview shows the real colours.
+
 Refresh after Prusa updates its profiles:
 ```
 git clone --depth 1 https://github.com/prusa3d/PrusaSlicer-settings-prusa-fff /tmp/p

@@ -17,14 +17,14 @@ med teksten «BESTE PAPPA I GALAKSEN». Skipet står 15° med nesa opp og kan l�
 Åpne .3mf-filene i PrusaSlicer → Slice → print. 0,2 mm lag, 3 vegger, 15 % infill (ligger i filene).
 
 ## Farger (eieren har hvit, svart, rød, blå)
-| Print | Fil | Verktøy 1 | Verktøy 2 | Verktøybytte i PrusaSlicer |
-|-------|-----|-----------|-----------|----------------------------|
-| 1 Vinger | `out/wings.3mf` | svart (paneler) | hvit (ramme + nav) | ved **2,60 mm** → verktøy 2 |
-| 2 Sokkel | `out/stand.3mf` | svart | rød (tekst) | ved **5,20 mm** → verktøy 2, ved **6,00 mm** → verktøy 1 |
+| Print | Fil | Verktøy 1 | Verktøy 2 | Verktøybytte (ligger i filen) |
+|-------|-----|-----------|-----------|-------------------------------|
+| 1 Vinger | `out/wings.3mf` | svart (paneler) | hvit (ramme + nav) | ved 2,60 mm → verktøy 2 |
+| 2 Sokkel | `out/stand.3mf` | svart | rød (tekst) | ved 5,20 mm → verktøy 2, ved 6,00 mm → verktøy 1 |
 | 3 Kule + armer | `out/body.3mf` | hvit | – | ingen |
 
-- Slik legger du inn byttet: Slice, dra lag-slideren til høyre til høyden over, høyreklikk på «+»
-  → *Change extruder* → velg verktøy. Slice på nytt.
+- Verktøybyttene og fargene er lagt inn i .3mf-filene (`# tool_change` i `<del>.slicer.ini`): bare åpne,
+  Slice og print. Legg filamentene i verktøyene som i tabellen. PrusaSlicer lager et lite rensetårn selv.
 - Sokkelen får en tynn rød ring (0,8 mm) nederst på stolpen, i samme høyde som teksten.
 - `all_parts.3mf` gir alt i én farge i én print (206 × 218 mm). Et verktøybytte ved en laghøyde gjelder
   alle delene på plata, derfor separate filer for farger.
