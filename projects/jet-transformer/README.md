@@ -12,6 +12,9 @@ No glue, no screws, no supports.
 
 Fixed details, no loose parts: an engine pod on each wing, a missile on each wingtip, a blaster on each forearm.
 
+Surface details are all recessed (panel lines, rivets, vents, chest chevrons, fin stripes, gun ports in the nose),
+so they change no outline and need no supports.
+
 Ten joints:
 - **Ball joints** in shoulders and hips: turn all the way round, swing out to the side (arms 25-35 deg, legs ~25 deg) and twist a little.
 - **Hinges** in elbows and knees: bend one way (about 95 deg) and stop dead when straight, so the robot can stand.

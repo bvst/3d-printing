@@ -269,7 +269,8 @@ module head() {
     }
 }
 
-module torso() {
+module torso() difference() { torso_base(); torso_details(); }
+module torso_base() {
     difference() {
         union() {
             translate([-TORSO_W / 2, 0, 0]) rounded_box([TORSO_W, TORSO_H, TORSO_D], r = 2);
@@ -323,7 +324,8 @@ module torso() {
 }
 
 // ---------- Nose cone (jet position) ------------------------------
-module nose() {
+module nose() difference() { nose_base(); nose_details(); }
+module nose_base() {
     inner = NECK_W + 2 * PLAY;
     r = 5;   // top edge rounding
     difference() {
@@ -396,7 +398,8 @@ module upper_arm() {
     }
 }
 
-module forearm() {
+module forearm() difference() { forearm_base(); forearm_details(); }
+module forearm_base() {
     end = SH_Y - ARM_LEN;
     step = ELBOW_Y - ARM_R - PLAY;
     xo = ARM_X0 + half_w(ARM_W) + HALF_GAP;
@@ -427,7 +430,8 @@ module forearm() {
 }
 
 // ---------- Legs (right side; mirror for the left) ------------------
-module thigh() {
+module thigh() difference() { thigh_base(); thigh_details(); }
+module thigh_base() {
     step = KNEE_Y + LEG_R + PLAY;
     difference() {
         union() {
@@ -448,7 +452,8 @@ module thigh() {
     }
 }
 
-module shin() {
+module shin() difference() { shin_base(); shin_details(); }
+module shin_base() {
     step = KNEE_Y - LEG_R - PLAY;
     xo = LEG_X0 + half_w(LEG_W) + HALF_GAP;
     difference() {
@@ -488,3 +493,99 @@ module forearm_print(left = false)   on_outer(ARM_X0 + ARM_W, left) forearm();
 module thigh_print(left = false)     on_inner(LEG_X0, left) thigh();
 module shin_print(left = false)      on_outer(LEG_X0 + LEG_W, left) shin();
 module head_print()                  translate([0, 0, -HEAD_Z0]) head();
+
+// ---------- Surface details -----------------------------------------
+// All recessed (panel lines, rivets, vents): they change no outline, so nothing new can collide,
+// and they print without support - also the ones on a bed face (narrow, shallow bridges).
+DET_W = 1.0;   // line width
+DET_D = 0.7;   // depth
+
+module line2d(a, b, w = DET_W) hull() { translate(a) circle(d = w, $fn = 8); translate(b) circle(d = w, $fn = 8); }
+// line / dimple cut down into a top face at height z (x-y plane)
+module zline(a, b, z, w = DET_W) translate([0, 0, z - DET_D]) linear_extrude(DET_D + 1) line2d(a, b, w);
+module zdot(p, z, d = 1.6) translate([p[0], p[1], z - DET_D]) cylinder(d1 = d - 0.6, d2 = d, h = DET_D + 0.01, $fn = 16);
+// line cut into a face x = x0, drawn in (y, z); dir = +1 cuts towards +x
+module xline(a, b, x0, dir = 1, w = DET_W) translate([dir > 0 ? x0 - 0.01 : x0 - DET_D, 0, 0]) yz_extrude(DET_D + 0.01) line2d(a, b, w);
+
+function wing_te(x) = WING_ROOT[0] + (WING_TIP[0] - WING_ROOT[0]) * (x - TORSO_W / 2 + 4) / (WING_SPAN + 4);
+function wing_le(x) = WING_ROOT[1] + (WING_TIP[1] - WING_ROOT[1]) * (x - TORSO_W / 2 + 4) / (WING_SPAN + 4);
+
+module torso_details() {
+    pod0 = ENGINE_X - ENGINE[0] / 2 - 2;  pod1 = ENGINE_X + ENGINE[0] / 2 + 2;
+    tip = TORSO_W / 2 + WING_SPAN - 6;
+    for (s = [-1, 1]) scale([s, 1, 1]) {
+        // wings: flap line, ribs, rivets along the leading edge, tip chevrons
+        zline([36, wing_te(36) + 6], [pod0, wing_te(pod0) + 6], WING_T);
+        zline([pod1, wing_te(pod1) + 6], [tip, wing_te(tip) + 6], WING_T);
+        for (x = [42, pod1 + 3, tip]) zline([x, wing_te(x) + 2.5], [x, wing_le(x) - 2.5], WING_T);
+        for (x = [38 : 4.5 : pod0], x2 = [0]) zdot([x, wing_le(x) - 3.2], WING_T);
+        for (x = [pod1 + 1 : 4.5 : tip]) zdot([x, wing_le(x) - 3.2], WING_T);
+        for (i = [0, 1]) zline([pod1 + 6 + i * 2.5, wing_te(pod1 + 6) + 8], [pod1 + 9 + i * 2.5, wing_le(pod1 + 9) - 4.5], WING_T);
+        // engine pod: second band; missile: band
+        translate([ENGINE_X - ENGINE[0] / 2 - 1, ENGINE_Y - 21, ENGINE[1] - 0.6]) cube([ENGINE[0] + 2, 1, 2]);
+        translate([TORSO_W / 2 + WING_SPAN - 4.5, 3, MISSILE[1] - 0.6]) cube([8, 1, 2]);
+        // chest: side panel lines and rivets
+        zline([17.4, 14.5], [17.4, 41], TORSO_D);
+        for (p = [[17.2, 2.6], [15, 41.3], [14.3, 14.2]]) zdot(p, TORSO_D);
+    }
+    zline([-17.4, 13], [17.4, 13], TORSO_D);
+    // collar: rings round the hinge barrel
+    for (x = [-6, 0, 6]) translate([x, HINGE_Y, HINGE_Z]) rotate([0, 90, 0]) difference() {
+        cylinder(r = RING_R + 1, h = DET_W, center = true);
+        cylinder(r = RING_R - 0.6, h = DET_W + 1, center = true);
+    }
+    // belt buckle
+    for (i = [0, 1]) zline([-2.8, -13 - i * 4], [2.8, -13 - i * 4], HIP_Z + 8);
+    for (x = [-2.8, 2.8]) zline([x, -13], [x, -17], HIP_Z + 8);
+    zdot([0, -15], HIP_Z + 8, 2.2);
+}
+
+module nose_details() {
+    y0 = NOSE_Y0;
+    // belly = the robot's chest plate (bed face): two lamps, double chevron, centre line
+    translate([0, 0, -0.01]) linear_extrude(DET_D) {
+        for (s = [-1, 1]) scale([s, 1]) {
+            translate([4, y0 + 9.5]) square([6, 3]);
+            line2d([9, y0 + 17], [0, y0 + 26], 1.2);
+            line2d([6.5, y0 + 23], [0, y0 + 29.5], 1.2);
+        }
+        line2d([0, y0 + 33], [0, y0 + 44], 1.2);
+    }
+    // top: panel lines beside the canopy, rivets, second canopy frame
+    for (s = [-1, 1]) scale([s, 1, 1]) {
+        zline([10.2, y0 + 1.5], [10.2, y0 + 17], HINGE_Z);
+        zdot([7.5, y0 + 2], HINGE_Z);
+        // gun port in each cheek of the nose
+        translate([6.5, y0 + 33, 4.5]) rotate([-90, 0, 0]) cylinder(d = 2.4, h = 30, $fn = 20);
+    }
+    translate([-CANOPY[0] - 1, y0 + NOSE_BODY + 2.5, HINGE_Z + 0.6]) cube([2 * CANOPY[0] + 2, 1, 6]);
+}
+
+module forearm_details() {
+    xo = ARM_X0 + ARM_W;
+    end = SH_Y - ARM_LEN;
+    top = SH_Z - ARM_R - 0.4 + FIST[1];
+    // outer face (bed face): knuckle guard slots, blaster cooling slots
+    for (i = [0 : 2]) xline([end + 3.5 + i * 2.5, SH_Z - 2.5], [end + 3.5 + i * 2.5, SH_Z + 4], xo, -1, 1.2);
+    for (i = [0 : 2]) xline([end - 2.5 + i * 2.2, top + 0.9], [end - 2.5 + i * 2.2, top + BLASTER[0] - 0.9], xo, -1, 1.1);
+}
+
+module thigh_details() {
+    xo = LEG_X0 + LEG_W;
+    y1 = HIP_Y - LEG_R - 2;  y0 = KNEE_Y + LEG_R + PLAY + 1.6;
+    // outer face (top when printing): inset armour plate with a rivet
+    for (z = [HIP_Z - 4.5, HIP_Z + 4.5]) xline([y0, z], [y1, z], xo, -1);
+    for (y = [y0, y1]) xline([y, HIP_Z - 4.5], [y, HIP_Z + 4.5], xo, -1);
+    translate([xo - DET_D, (y0 + y1) / 2, HIP_Z]) rotate([0, 90, 0]) cylinder(d1 = 1.4, d2 = 2.4, h = DET_D + 0.01, $fn = 16);
+}
+
+module shin_details() {
+    xo = LEG_X0 + LEG_W;  xf = xo - FIN_T;
+    // shin vents on the front
+    for (i = [0, 1]) translate([LEG_X0 + 2, KNEE_Y - LEG_R - 3.2 - i * 2.2, HIP_Z + LEG_R - 0.8]) cube([LEG_W - FIN_T - 3, 1, 2]);
+    // tail fin stripes, on both faces
+    a1 = [SOLE_Y + 5.2, 39.9];  b1 = [SOLE_Y + 20.9, 19.3];
+    a2 = [SOLE_Y + 3.8, 37.1];  b2 = [SOLE_Y + 11.1, 27.5];
+    xline(a1, b1, xf, 1);  xline(a2, b2, xf, 1);
+    xline(a1, b1, xo, -1, 1.2);  xline(a2, [SOLE_Y + 17.4, 19.3], xo, -1, 1.2);
+}
