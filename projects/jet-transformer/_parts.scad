@@ -517,8 +517,8 @@ module torso_details() {
         // wings: flap line, ribs, rivets along the leading edge, tip chevrons
         zline([36, wing_te(36) + 6], [pod0, wing_te(pod0) + 6], WING_T);
         zline([pod1, wing_te(pod1) + 6], [tip, wing_te(tip) + 6], WING_T);
-        for (x = [42, pod1 + 3, tip]) zline([x, wing_te(x) + 2.5], [x, wing_le(x) - 2.5], WING_T);
-        for (x = [38 : 4.5 : pod0], x2 = [0]) zdot([x, wing_le(x) - 3.2], WING_T);
+        for (x = [42, pod1 + 3, tip - 1.7]) zline([x, wing_te(x) + 2.5], [x, wing_le(x) - 3.1], WING_T);
+        for (x = [38 : 4.5 : pod0]) zdot([x, wing_le(x) - 3.2], WING_T);
         for (x = [pod1 + 1 : 4.5 : tip]) zdot([x, wing_le(x) - 3.2], WING_T);
         for (i = [0, 1]) zline([pod1 + 6 + i * 2.5, wing_te(pod1 + 6) + 8], [pod1 + 9 + i * 2.5, wing_le(pod1 + 9) - 4.5], WING_T);
         // engine pod: second band; missile: band
