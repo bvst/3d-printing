@@ -44,6 +44,22 @@ Prusa XL+ Dual-Head (2T, HF 0.4 nozzles, enclosure, 360 × 360 × 360 mm), Satin
 | PETG | strong parts, water, heat (car, sun, dishwasher-near) | Textured (or Satin + glue stick) |
 | TPU  | flexible: feet, bumpers, gaskets, grips | Textured |
 
+## Recommended tools
+
+None are owned yet (measurements so far: folding rule + photos, then a printed gauge).
+
+| Tool | Why | Priority |
+|------|-----|----------|
+| **Digital caliper, 150 mm, steel** | Outside, inside and depth to 0.01 mm. Replaces photo estimates and most gauge prints. Budget ones (200–400 kr) are fine; Mitutoyo 500-196-30 (~1500 kr) if it should last. Avoid plastic/carbon. | buy first |
+| Radius gauge set | Rounded corners on covers and cases | later |
+| Angle finder / protractor with arm | Slanted faces (e.g. the chair cap's floor angle) | later |
+| Steel rule, 150 or 300 mm | Lies flat as a photo reference; better than a folding rule | later |
+| Thread pitch gauge | Only for parts that screw onto existing threads | if needed |
+| Deburring tool + needle files | Clean edges, ease a tight fit without reprinting | finishing |
+| Drill bits in 0.5 mm steps or a hand reamer | Printed holes come out tight; open them to exact size | finishing |
+
+With a caliper, skip the measuring-gauge round and go straight to a fit test of the real part.
+
 ## Calibrate tolerances once
 
 Every printer is a bit different. Print `projects/tolerance-test`, then set `FIT_PRESS`, `FIT_SNUG`, `FIT_LOOSE`
