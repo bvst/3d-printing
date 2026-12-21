@@ -49,3 +49,5 @@ accessories that complement things the owner already has. See README.md for the 
 - Print times: `python3 scripts/estimate_time.py projects/<name>/out/<part>.3mf` (local PrusaSlicer is older than
   the profiles, so it swaps the start G-code; add ~5 min). Give times for PLA vs PETG when asked.
 - Old glue in a mating hole changes the fit: ask about earlier repair attempts.
+- A part proven by a fit test keeps the tolerances it was printed with: freeze them in the part's own file
+  (see `_pin.scad`), so recalibrating `lib/common.scad` later doesn't silently change it.
