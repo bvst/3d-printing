@@ -1,9 +1,9 @@
-// Fit test for the joints (PLA, like the body): a bar with three holes, 0.10 / 0.20 / 0.30 fit,
-// marked with 1 / 2 / 3 notches. Try a real PETG axle and a rivet from plate_axles in them.
+// Fit test for the joints (PLA, like the body): a bar with three holes, 0.05 / 0.00 / -0.05 fit (round 2: 0.10 was best in round 1, but a little slack),
+// marked with 1 / 2 / 3 notches. Try a real PETG axle and a rivet from plate_petg in them.
 // Pick the hole that snaps on and turns stiffly but smoothly, then set JOINT_FIT in _parts.scad.
 include <_parts.scad>
-FITS = [0.10, 0.20, 0.30];
-T = LEG_W;   // same thickness as a limb, so the rivet clicks through
+FITS = [0.05, 0.00, -0.05];
+T = SHIN_W;  // same thickness as an assembled knee, so the rivet clicks through
 difference() {
     rounded_box([3 * 16, 16, T], r = 3);
     for (i = [0 : 2]) translate([8 + i * 16, 8, 0]) {

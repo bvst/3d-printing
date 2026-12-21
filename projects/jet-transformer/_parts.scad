@@ -11,7 +11,8 @@ include <../../lib/common.scad>
 // ---------- Design choices: joints -------------------------------
 ROD_D     = 7;      // axle diameter (arcs carry the rotating limb)
 ROD_FLAT  = 5.2;    // axle thickness across the flats (prints lying on a flat, locks in the body)
-JOINT_FIT = 0.20;   // GUESS - verify with fit_test: limb hole = ROD_D + this. Smaller = stiffer joint
+JOINT_FIT = 0.00;   // GUESS - verify with fit_test: 0.10 was the best of 0.10/0.20/0.30 but still a little slack
+JOINT_FIT_PETG = 0.20;   // hole in the PETG upper arms / thighs: as already printed, keep until they are reprinted
 LIP       = 0.40;   // snap lip height (per side) that keeps a limb on the axle
 LIP_LEN   = 2.5;    // length of the lip / lead-in cone
 SLIT_W    = 2.2;    // slit that lets the axle end squeeze together
@@ -80,6 +81,11 @@ CANOPY    = [6, 12, 3.2];   // half width, half length, height above the nose
 // ---------- Design choices: limbs --------------------------------
 LEG_W  = 12.7;
 ARM_W  = LEG_W;   // same as the leg, so elbows and knees share one rivet
+// The rivet shaft is PLAY longer than the limb. First print: elbows/knees a bit slack, so the
+// PLA halves (forearm, shin) are this much thicker on their outer face - the PETG parts stay as printed.
+LAP_EXTRA = 0.15;  // GUESS - verify: leaves PLAY - LAP_EXTRA of play along the rivet
+FORE_W = ARM_W + LAP_EXTRA;
+SHIN_W = LEG_W + LAP_EXTRA;
 ARM_D  = 12;  ARM_LEN = 42;  FIST = [13, 14];   // fist: length, depth
 PAD    = 2;       // shoulder armour, extra thickness on the outside
 ELBOW_Y = SH_Y - 20;
@@ -102,8 +108,8 @@ COLLAR_TOP = HINGE_Y + RING_R;
 module yz_extrude(h) rotate([90, 0, 90]) linear_extrude(h) children();
 
 // Round limb hole along x through a part, chamfered both ends (elephant foot, easy start for the lip).
-module limb_hole(x0, w, y, z) {
-    d = ROD_D + JOINT_FIT;
+module limb_hole(x0, w, y, z, fit = JOINT_FIT) {
+    d = ROD_D + fit;
     translate([x0, y, z]) rotate([0, 90, 0]) {
         translate([0, 0, -0.01]) hole(d, w + 0.02);
         for (e = [0, 1]) translate([0, 0, e * w]) mirror([0, 0, e])
@@ -391,7 +397,7 @@ module upper_arm() {
             }
         }
         socket_cut(ARM_X0, ARM_W + PAD, SH_Y, SH_Z);
-        limb_hole(ARM_X0, ARM_W, ELBOW_Y, SH_Z);
+        limb_hole(ARM_X0, ARM_W, ELBOW_Y, SH_Z, JOINT_FIT_PETG);
         csk_hole(ARM_X0, ELBOW_Y, SH_Z);
         // armour lines
         for (i = [0, 1]) translate([ARM_X0 + ARM_W + PAD - 0.6, SH_Y - 10.5 + i * 2.2, SH_Z - 3]) cube([1, 1, 6]);
@@ -405,27 +411,27 @@ module forearm_base() {
     xo = ARM_X0 + half_w(ARM_W) + HALF_GAP;
     difference() {
         union() {
-            translate([ARM_X0, 0, 0]) yz_extrude(ARM_W) {
+            translate([ARM_X0, 0, 0]) yz_extrude(FORE_W) {
                 translate([end + 2, SH_Z - ARM_R]) square([step - end - 2, ARM_D]);
                 translate([end, SH_Z - ARM_R - 0.4]) round2d(2) square(FIST);
             }
             // blaster: along the front of the forearm, muzzle past the fist
-            translate([xo, 0, 0]) yz_extrude(half_w(ARM_W)) {
+            translate([xo, 0, 0]) yz_extrude(half_w(ARM_W) + LAP_EXTRA) {
                 top = SH_Z - ARM_R - 0.4 + FIST[1];
                 translate([end - 5, top - 0.01]) square([BLASTER[1], BLASTER[0]]);
                 translate([end + 6, top + BLASTER[0] - 0.01]) square([4, 1.5]);    // sight
             }
-            translate([xo, 0, 0]) yz_extrude(half_w(ARM_W)) {
+            translate([xo, 0, 0]) yz_extrude(half_w(ARM_W) + LAP_EXTRA) {
                 lap_end(ELBOW_Y, SH_Z, ARM_R, 1, -1);
                 translate([step - 0.5, SH_Z - ARM_R]) square([ELBOW_Y - step + 0.5, ARM_D]);
             }
         }
-        limb_hole(ARM_X0, ARM_W, ELBOW_Y, SH_Z);
+        limb_hole(ARM_X0, FORE_W, ELBOW_Y, SH_Z);
         // muzzle
         translate([xo + half_w(ARM_W) / 2, end - 5.01, SH_Z - ARM_R - 0.4 + FIST[1] + BLASTER[0] / 2]) rotate([-90, 0, 0]) cylinder(d = 2.4, h = 5, $fn = 20);
         // wrist line + finger lines
-        translate([ARM_X0 - 1, end + FIST[0] + 1.5, SH_Z + ARM_R - 0.8]) cube([ARM_W + 2, 1, 2]);
-        for (i = [1 : 3]) translate([ARM_X0 + i * ARM_W / 4 - 0.4, end - 1, SH_Z + 2]) cube([0.8, 1.8, FIST[1]]);
+        translate([ARM_X0 - 1, end + FIST[0] + 1.5, SH_Z + ARM_R - 0.8]) cube([FORE_W + 2, 1, 2]);
+        for (i = [1 : 3]) translate([ARM_X0 + i * FORE_W / 4 - 0.4, end - 1, SH_Z + 2]) cube([0.8, 1.8, FIST[1]]);
     }
 }
 
@@ -446,7 +452,7 @@ module thigh_base() {
             }
         }
         socket_cut(LEG_X0, LEG_W, HIP_Y, HIP_Z);
-        limb_hole(LEG_X0, LEG_W, KNEE_Y, HIP_Z);
+        limb_hole(LEG_X0, LEG_W, KNEE_Y, HIP_Z, JOINT_FIT_PETG);
         csk_hole(LEG_X0, KNEE_Y, HIP_Z);
         for (i = [0, 1]) translate([LEG_X0 - 1, HIP_Y - 9 - i * 2.4, HIP_Z + LEG_R - 0.8]) cube([LEG_W + 2, 1, 2]);
     }
@@ -458,29 +464,29 @@ module shin_base() {
     xo = LEG_X0 + half_w(LEG_W) + HALF_GAP;
     difference() {
         union() {
-            translate([LEG_X0, 0, 0]) yz_extrude(LEG_W) {
+            translate([LEG_X0, 0, 0]) yz_extrude(SHIN_W) {
                 translate([SOLE_Y, HIP_Z - LEG_R]) square([step - SOLE_Y, LEG_D]);
                 // boot toe, sloped top
                 polygon([[SOLE_Y, HIP_Z], [SOLE_Y, HIP_Z + LEG_R + TOE[0]], [SOLE_Y + 3, HIP_Z + LEG_R + TOE[0]],
                          [SOLE_Y + TOE[1] + 4, HIP_Z + LEG_R - 0.01], [SOLE_Y + TOE[1] + 4, HIP_Z]]);
             }
-            translate([xo, 0, 0]) yz_extrude(half_w(LEG_W)) {
+            translate([xo, 0, 0]) yz_extrude(half_w(LEG_W) + LAP_EXTRA) {
                 lap_end(KNEE_Y, HIP_Z, LEG_R, 1, 1);
                 translate([step - 0.5, HIP_Z - LEG_R]) square([KNEE_Y - step + 0.5, LEG_D]);
             }
             // tail fin (toe side) + ventral fin (heel side): thin plate on the outer face
-            translate([LEG_X0 + LEG_W - FIN_T, 0, 0]) yz_extrude(FIN_T) round2d(2.5)
+            translate([LEG_X0 + SHIN_W - FIN_T, 0, 0]) yz_extrude(FIN_T) round2d(2.5)
                 polygon([[SOLE_Y, HEEL_Z], [SOLE_Y, FIN_TOP_Z], [SOLE_Y + 7, FIN_TOP_Z],
                          [SOLE_Y + 28, HIP_Z + LEG_R - 1], [SOLE_Y + 28, HIP_Z],
                          [SOLE_Y + 16, HIP_Z - LEG_R + 1], [SOLE_Y + 9, HEEL_Z]]);
         }
-        limb_hole(LEG_X0, LEG_W, KNEE_Y, HIP_Z);
+        limb_hole(LEG_X0, SHIN_W, KNEE_Y, HIP_Z);
         // engine nozzle
-        translate([LEG_X0 + (LEG_W - FIN_T) / 2 + 0.4, SOLE_Y - 0.01, HIP_Z]) rotate([-90, 0, 0])
+        translate([LEG_X0 + (SHIN_W - FIN_T) / 2 + 0.4, SOLE_Y - 0.01, HIP_Z]) rotate([-90, 0, 0])
             cylinder(d1 = NOZZLE_D, d2 = NOZZLE_D - 3, h = 4);
         // ankle line + toe line
-        translate([LEG_X0 - 1, SOLE_Y + TOE[1] + 7, HIP_Z + LEG_R - 0.8]) cube([LEG_W - FIN_T + 1, 1, 2]);
-        translate([LEG_X0 + (LEG_W - FIN_T) / 2 - 0.5, SOLE_Y - 1, HIP_Z + LEG_R + 2]) cube([1, 5, TOE[0]]);
+        translate([LEG_X0 - 1, SOLE_Y + TOE[1] + 7, HIP_Z + LEG_R - 0.8]) cube([SHIN_W - FIN_T + 1, 1, 2]);
+        translate([LEG_X0 + (SHIN_W - FIN_T) / 2 - 0.5, SOLE_Y - 1, HIP_Z + LEG_R + 2]) cube([1, 5, TOE[0]]);
     }
 }
 
@@ -489,9 +495,9 @@ module shin_base() {
 module on_inner(xi, left = false) scale([left ? -1 : 1, 1, 1]) translate([0, 0, -xi]) rotate([0, -90, 0]) children();
 module on_outer(xo, left = false) scale([left ? -1 : 1, 1, 1]) translate([0, 0, xo]) rotate([0, 90, 0]) children();
 module upper_arm_print(left = false) on_inner(ARM_X0, left) upper_arm();
-module forearm_print(left = false)   on_outer(ARM_X0 + ARM_W, left) forearm();
+module forearm_print(left = false)   on_outer(ARM_X0 + FORE_W, left) forearm();
 module thigh_print(left = false)     on_inner(LEG_X0, left) thigh();
-module shin_print(left = false)      on_outer(LEG_X0 + LEG_W, left) shin();
+module shin_print(left = false)      on_outer(LEG_X0 + SHIN_W, left) shin();
 module head_print()                  translate([0, 0, -HEAD_Z0]) head();
 
 // ---------- Surface details -----------------------------------------
@@ -562,7 +568,7 @@ module nose_details() {
 }
 
 module forearm_details() {
-    xo = ARM_X0 + ARM_W;
+    xo = ARM_X0 + FORE_W;
     end = SH_Y - ARM_LEN;
     top = SH_Z - ARM_R - 0.4 + FIST[1];
     // outer face (bed face): knuckle guard slots, blaster cooling slots
@@ -580,9 +586,9 @@ module thigh_details() {
 }
 
 module shin_details() {
-    xo = LEG_X0 + LEG_W;  xf = xo - FIN_T;
+    xo = LEG_X0 + SHIN_W;  xf = xo - FIN_T;
     // shin vents on the front
-    for (i = [0, 1]) translate([LEG_X0 + 2, KNEE_Y - LEG_R - 3.2 - i * 2.2, HIP_Z + LEG_R - 0.8]) cube([LEG_W - FIN_T - 3, 1, 2]);
+    for (i = [0, 1]) translate([LEG_X0 + 2, KNEE_Y - LEG_R - 3.2 - i * 2.2, HIP_Z + LEG_R - 0.8]) cube([SHIN_W - FIN_T - 3, 1, 2]);
     // tail fin stripes, on both faces
     a1 = [SOLE_Y + 5.2, 39.9];  b1 = [SOLE_Y + 20.9, 19.3];
     a2 = [SOLE_Y + 3.8, 37.1];  b2 = [SOLE_Y + 11.1, 27.5];

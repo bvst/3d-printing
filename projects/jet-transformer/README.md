@@ -50,8 +50,10 @@ The socket is a ring that is split at the top and prints flat, so it opens like 
    0.00 / 0.10 / 0.20), set `BALL_FIT` in `_parts.scad` to the one that feels right, rebuild, and reprint only
    the upper arms and thighs. (`fit_test_ball.3mf` is the same test on its own, if you prefer to test first.)
 2. `fit_test.3mf` (PLA, **Satin** sheet). Push the nose axle and a rivet through the three holes
-   (1 / 2 / 3 notches = `JOINT_FIT` 0.10 / 0.20 / 0.30). The right hole clicks on and turns stiffly but
+   (1 / 2 / 3 notches = `JOINT_FIT` 0.05 / 0.00 / -0.05; round 2 - in round 1, 0.10 was the best of
+   0.10 / 0.20 / 0.30 but a little slack). The right hole clicks on and turns stiffly but
    smoothly. If that is not hole 2, change `JOINT_FIT` and rebuild before printing the body.
+   The test bar is as thick as an assembled knee, so it also shows the play along the rivet.
    Rebuild = `scripts/build.sh projects/jet-transformer`.
 3. `plate_color1.3mf` and `plate_color2.3mf` (PLA, Satin sheet), each in its own colour.
 
@@ -81,7 +83,9 @@ The socket is a ring that is split at the top and prints flat, so it opens like 
 - `BALL_FIT = 0.10`: how tightly the socket holds the ball. Use `fit_test_ball`.
 - `BAR_FIT = 0.30`: the ball bars should slide into the body with firm thumb pressure and stay put.
   If a bar wanders sideways, lower it; if it will not go in, raise it.
-- `JOINT_FIT = 0.20`: rivets and nose axle. Use `fit_test`.
+- `JOINT_FIT = 0.00`: rivets and nose axle. Use `fit_test`.
+- `LAP_EXTRA = 0.15`: forearm and shin are this much thicker than the rivet was designed for, to take up
+  play along the rivet (0.15 mm left). If the rivet will not click through, lower it.
 - The head is PLA and keeps its turning pin (no ball): it has to fit inside the nose, and a PLA socket would crack.
 
 ## Safety
