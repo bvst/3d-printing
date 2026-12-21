@@ -18,7 +18,8 @@
 ## Print
 - Åpne `out/tile_x30.3mf` i PrusaSlicer: 30 fliser med 5 mm mellomrom (139 × 115 mm, midt på platen).
   Annet antall: endre `nx`/`ny` i `tile_x30.scad`. 100 fliser (10 × 10) får plass, men tar ~4,5 t.
-- Geometri og mål ligger i `_tile.scad`; `tile.scad` og `tile_x30.scad` bruker den.
+- `out/tile_x13.3mf`: de siste 13 (104 ønsket, 91 printet), ~35 min.
+- Geometri og mål ligger i `_tile.scad`; `tile.scad`, `tile_x30.scad` og `tile_x13.scad` bruker den.
 - Flisen ligger med den flate siden ned på satin-platen (blank, jevn overflate) og forsenkningen opp,
   så ingen bro eller support trengs.
 - 3 perimetre, 100 % fyll (rectilinear): like raskt for en så liten del, og solid.
