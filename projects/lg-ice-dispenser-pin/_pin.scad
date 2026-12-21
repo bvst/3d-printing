@@ -19,7 +19,11 @@ hole_d       =  4.6;  // GUESS - verify (gauge: peg row "HULL")
 hole_from_end=  7.3;  // GUESS - verify: tip of pin -> centre of cross hole
 
 // ---------- Design choices ----------------------------------------
-fit          = FIT_SNUG; // shaft and D end slide through holes in the mating parts
+// Frozen at the values the fit tests (F, K-M, splint_test) were printed with, Dec 2026.
+// lib/common.scad was recalibrated afterwards (FIT_SNUG 0.25, HOLE_COMP 0.30); using those here
+// would change the proven part. Only change these together with a new fit test.
+fit           = 0.20;  // was FIT_SNUG: shaft and D end slide through holes in the mating parts
+pin_hole_comp = 0.20;  // was HOLE_COMP: added to the cross-hole diameter
 step_fillet  = 0.6;  // fillet at the round->D step (where the original cracked)
 tip_chamfer  = 0.6;  // eases the D end into its keyed hole
 bed_flat     = 0.4;  // flat along the bottom so it prints lying down without supports
@@ -66,7 +70,7 @@ module pin(s = 1, tag = "", hole_abs = 0, d_shrink = 0) {
         // flat bottom (flange cut on the same plane; it still cannot pass a shaft-size hole)
         translate([-1, -fd, zb - fd]) cube([L + 2, 2*fd, fd]);
         // cross hole
-        translate([L - he, 0, -r - 1]) hole(hd, 2*r + 2);
+        translate([L - he, 0, -r - 1]) cylinder(d = hd + pin_hole_comp, h = 2*r + 2);
         // letter on the outer flange face, readable when looking at the head
         if (tag != "")
             translate([tag_depth, 0, (fd/2 + zb) / 2]) rotate([90, 0, -90])
