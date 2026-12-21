@@ -1,6 +1,6 @@
 # LG GR-L207QVSK – plasttapp på isdispenserens motorhus
 
-**Type:** repair  **Status:** klar for endelig print (M: F-størrelse, 2,6 mm splinthull, D-ende -0,4 mm)
+**Type:** repair  **Status:** done – PETG-tapp (= M) printet, splinten passer (des. 2026)
 **Material:** PETG (tapp), PLA (målelære)   **Printer:** Prusa XL+ 2T, HF 0.4
 
 ## Mål
@@ -81,13 +81,14 @@ Deretter printes den endelige tappen i PETG.
 | Hva | PLA | PETG |
 |---|---|---|
 | Testsett A–E (3 vegger, 10 %) | 55 min | ca. 57 min |
-| Én tapp, massiv (6 vegger, 100 %) | 21 min | 21 min |
+| Én tapp i estimert størrelse, massiv (6 vegger, 100 %) | 21 min | 21 min |
+| Endelig tapp (= M), massiv | – | ca. 5 min |
 | Målelære | 1 t 26 min | – |
 
 ## Utskrift
 | Del | Materiale | Ark | Orientering | Support |
 |-----|-----------|-----|-------------|---------|
-| pin | PETG, 6 vegger, 100 % fyll | Teksturert PEI | Liggende, flaten opp (lagene går langs tappen) | Nei |
+| pin (= M) | PETG, 6 vegger, 100 % fyll, uten brim | Teksturert PEI | Liggende, flaten opp (lagene går langs tappen) | Nei |
 | variants | PLA, 3 vegger, 10 %, 3 mm brim | Satin | Liggende som pin | Nei (brim mot lav heft) |
 | gauge | PLA, 3 vegger, 20 % | Satin | Flat | Nei |
 
@@ -99,4 +100,8 @@ Forsterkning: 0,6 mm hulkil ved D-trinnet, massiv PETG.
 ## Print-logg
 | Dato | Versjon | Resultat | Endring til neste |
 |------|---------|----------|-------------------|
-| | v0 (estimat) | | |
+| 2026-12 | A–E (85–116 % av fotoestimat) | Alle for store | Skalaen fra fotoet var ~2x for stor |
+| 2026-12 | F–J (50–78 %) | F passet i den runde delen; D-enden gikk ikke i blokka (gammelt superlim), splint for trang | Splint-test + K–M |
+| 2026-12 | splint_test | 2,6 mm passet best for splinten | `hole_abs = 2.6` |
+| 2026-12 | K–M (F, 2,6 mm hull, D-ende 0/−0,2/−0,4) | M passet i blokka, splinten gikk gjennom | Endelig = M |
+| 2026-12 | pin.scad (= M), PETG | Printet, splinten passer | Ferdig. Løs etter at limet er fjernet? → L (`d_shrink = 0.2`) |

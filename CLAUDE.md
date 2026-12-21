@@ -32,3 +32,20 @@ accessories that complement things the owner already has. See README.md for the 
   embedded (see slicer/README.md). Commit `out/*.stl` and `out/*.3mf` so they can be printed straight away.
 - The owner uses PrusaSlicer on a Mac: point them to the .3mf, not raw settings.
 - For a critical fit, also offer a small "fit test" part (just the mating feature) to print first.
+
+## Lessons from past projects
+- **Photo-only measurements are unreliable.** In lg-ice-dispenser-pin a screw used as scale made the
+  estimate ~2x too big. Use a reference of known size in the same plane (ruler, coin, or a part we printed),
+  shot straight from above. Without calipers, print a **fit-test ladder** instead of trusting one estimate.
+- **Fit-test ladders:** same part at several scales (start wide, e.g. 50–116 %), each with a letter engraved
+  on a face that is free in use; continue letters across rounds (A–E, F–J, K–M) so "M fitted" is unambiguous.
+  Narrow down one variable per round (overall scale, then a single feature such as hole size or a D-flat).
+  Keep the geometry in `_part.scad` (`module part(s, tag, ...)`); `variants_*.scad` and the final `part.scad` call it.
+- **Holes for steel pins/roll pins:** printed small holes come out tight and roll pins are oversize until
+  pressed in. Print a hole strip (e.g. 2.2–3.2 mm in 0.2 steps) and use what fits: a ~2.5 mm roll pin needed 2.6.
+- **Pins/axles print lying down** (layers along the axis) with a small `bed_flat` (0.4 mm) so they need no support.
+  Tall-and-narrow ones (>~12 mm high) get a 3 mm brim; small ones print fine without (cleaner finish).
+- `fill_density = 100%` needs `fill_pattern = rectilinear` (the XL default "grid" can't do 100 %; 3MF export fails).
+- Print times: `python3 scripts/estimate_time.py projects/<name>/out/<part>.3mf` (local PrusaSlicer is older than
+  the profiles, so it swaps the start G-code; add ~5 min). Give times for PLA vs PETG when asked.
+- Old glue in a mating hole changes the fit: ask about earlier repair attempts.
