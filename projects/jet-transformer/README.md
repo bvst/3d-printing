@@ -29,7 +29,7 @@ Robot -> jet:
 | Plate | Material | Parts |
 |---|---|---|
 | `out/fit_test_ball.3mf` | PETG | short ball bar + three test sockets |
-| `out/plate_petg.3mf`   | PETG (black) | shoulder ball bar, hip ball bar, nose axle, 4 rivets, 2 upper arms, 2 thighs |
+| `out/plate_petg.3mf`   | PETG (black) | shoulder ball bar, hip ball bar, nose axle, 4 rivets, 2 upper arms, 2 thighs, plus the ball fit test |
 | `out/fit_test.3mf`     | PLA | bar with three test holes for the rivets and the nose axle |
 | `out/plate_color1.3mf` | PLA, colour 1 | torso with wings, engines and missiles; 2 shins/feet |
 | `out/plate_color2.3mf` | PLA, colour 2 | nose cone, head, 2 forearms with blasters |
@@ -44,15 +44,16 @@ through the body and prints lying down, so the layers run along the ball's neck 
 The socket is a ring that is split at the top and prints flat, so it opens like a clamp, in the plane of the layers.
 
 ## Print order
-1. `fit_test_ball.3mf` (PETG, **Textured** sheet). Pop the ball into the three sockets (1 / 2 / 3 notches =
-   `BALL_FIT` 0.00 / 0.10 / 0.20). The right one holds a pose but still moves without force. If that is not
-   socket 2, change `BALL_FIT` in `_parts.scad` and rebuild before the next step.
-2. `plate_petg.3mf` (PETG, Textured sheet). Do not rotate the parts.
-3. `fit_test.3mf` (PLA, **Satin** sheet). Push the nose axle and a rivet through the three holes
+1. `plate_petg.3mf` (PETG, **Textured** sheet): every PETG part in one print, with the ball-joint fit test
+   riding along. Do not rotate the parts. Pop a ball into the real sockets: they should hold a pose but still
+   move without force. If they do not, try the three test sockets (1 / 2 / 3 notches = `BALL_FIT`
+   0.00 / 0.10 / 0.20), set `BALL_FIT` in `_parts.scad` to the one that feels right, rebuild, and reprint only
+   the upper arms and thighs. (`fit_test_ball.3mf` is the same test on its own, if you prefer to test first.)
+2. `fit_test.3mf` (PLA, **Satin** sheet). Push the nose axle and a rivet through the three holes
    (1 / 2 / 3 notches = `JOINT_FIT` 0.10 / 0.20 / 0.30). The right hole clicks on and turns stiffly but
    smoothly. If that is not hole 2, change `JOINT_FIT` and rebuild before printing the body.
    Rebuild = `scripts/build.sh projects/jet-transformer`.
-4. `plate_color1.3mf` and `plate_color2.3mf` (PLA, Satin sheet), each in its own colour.
+3. `plate_color1.3mf` and `plate_color2.3mf` (PLA, Satin sheet), each in its own colour.
 
 - Orientation: as laid out on the plates
 - Layer height / walls / infill: 0.2 mm / 3 / 20 % (PETG plate: 4 walls, 100 %)
