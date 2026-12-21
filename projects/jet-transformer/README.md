@@ -60,6 +60,12 @@ The socket is a ring that is split at the top and prints flat, so it opens like 
 - Supports: none
 
 ## Assembly
+![parts on the PETG plate](out/guide_parts_petg.png)
+
+![exploded assembly, robot seen from the front](out/guide_assembly.png)
+
+(Picture captions are in Norwegian, for the owner.)
+
 1. Elbows: lay a forearm tongue against an upper-arm tongue, push a rivet in from the inside (the
    countersunk side) until it clicks on the outside. Knees the same: thigh + shin.
    Left and right parts are mirrored: shoulder armour, blasters and tail fins face outwards.
