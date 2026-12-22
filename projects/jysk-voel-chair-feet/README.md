@@ -15,7 +15,7 @@ Bare meterstokk og bilder (se `ref_*.jpg`), ingen skyvelære. Alt unntatt `tube_
 | Mål | Anslag | Kilde |
 |-----|--------|-------|
 | Rør ytterdiameter (`tube_d`) | **19,0 mm – målt** | målelære ring E; går ~5 mm inn og stopper, røret er litt tykkere lenger opp |
-| Skråvinkel gulvflate (`floor_a`) | 20° | original liggende på siden: ~20°. v1 med 27° var tydelig for bratt |
+| Skråvinkel gulvflate (`floor_a`) | 27° | v1 står stabilt på stolen. Ser brattere ut enn originalen på bilde, men fungerer |
 | Original hette | ca. 22–23 mm ytre, boring 19–20, ca. 25 mm lang, filt under | bilder |
 | Rørende | åpen, rett kuttet | bilder |
 
@@ -38,3 +38,4 @@ Bare meterstokk og bilder (se `ref_*.jpg`), ingen skyvelære. Alt unntatt `tube_
 | 2026-12-22 | gauge A–I (PLA) | E (19,0) passer veldig bra, men stopper etter ~5 mm | tube_d = 19,0, squeeze 0,4, print én hette i TPU |
 | 2026-12-22 | cap v1 (TPU): 27°, dybde 25 | ca. 40 mm lang mot ~26 for originalen, skråflaten brattere enn originalen (`ref_v1_vs_original.jpg`). Passform på røret ikke rapportert | v2: 20°, dybde 20 (ca. 32 mm lang) |
 | 2026-12-22 | cap v1 på røret | sitter greit, men leppa ved åpningen buler ut på én side (`ref_v1_on_tube_flared_lip.jpg`) | v2: øverste rille flyttet helt ut til åpningen, mindre innføringsfas (0,8) |
+| 2026-12-22 | cap v1 på stolen | står stabilt | v2 = v1 (27°, dybde 25) + leppefiks. Forsøket med 20°/dybde 20 er forkastet uten print |
