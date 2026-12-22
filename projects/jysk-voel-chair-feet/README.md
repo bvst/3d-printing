@@ -37,3 +37,4 @@ Bare meterstokk og bilder (se `ref_*.jpg`), ingen skyvelære. Alt unntatt `tube_
 |------|---------|----------|-------------------|
 | 2026-12-22 | gauge A–I (PLA) | E (19,0) passer veldig bra, men stopper etter ~5 mm | tube_d = 19,0, squeeze 0,4, print én hette i TPU |
 | 2026-12-22 | cap v1 (TPU): 27°, dybde 25 | ca. 40 mm lang mot ~26 for originalen, skråflaten brattere enn originalen (`ref_v1_vs_original.jpg`). Passform på røret ikke rapportert | v2: 20°, dybde 20 (ca. 32 mm lang) |
+| 2026-12-22 | cap v1 på røret | sitter greit, men leppa ved åpningen buler ut på én side (`ref_v1_on_tube_flared_lip.jpg`) | v2: øverste rille flyttet helt ut til åpningen, mindre innføringsfas (0,8) |
