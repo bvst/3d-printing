@@ -1,6 +1,6 @@
 # JYSK VOEL klappstol – endehetter til bakbeina
 
-**Type:** replica / forbedring  **Status:** måling – print `gauge` først
+**Type:** replica / forbedring  **Status:** testprint – print én `cap` i TPU
 **Material:** TPU (hetter), PLA (målelære)   **Printer:** Prusa XL+ 2T, HF 0.4
 
 ## Mål
@@ -10,11 +10,11 @@ tre innvendige riller) og er like lange som originalen eller lengre.
 Klipsene på frambøylen ryker også av og til: ikke tegnet ennå.
 
 ## Målinger
-Bare meterstokk og bilder (se `ref_*.jpg`), ingen skyvelære. Alt under er **GUESS - verify**:
+Bare meterstokk og bilder (se `ref_*.jpg`), ingen skyvelære. Alt unntatt `tube_d` er **GUESS - verify**:
 
 | Mål | Anslag | Kilde |
 |-----|--------|-------|
-| Rør ytterdiameter (`tube_d`) | 19,0 mm (trolig 3/4" = 19,05) | rørende mot meterstokk: 19–19,7 |
+| Rør ytterdiameter (`tube_d`) | **19,0 mm – målt** | målelære ring E; går ~5 mm inn og stopper, røret er litt tykkere lenger opp |
 | Skråvinkel gulvflate (`floor_a`) | 27° | original hette stående på gulvflaten: 25–30° |
 | Original hette | ca. 22–23 mm ytre, boring 19–20, ca. 25 mm lang, filt under | bilder |
 | Rørende | åpen, rett kuttet | bilder |
@@ -23,7 +23,7 @@ Bare meterstokk og bilder (se `ref_*.jpg`), ingen skyvelære. Alt under er **GUE
 1. **`out/gauge.3mf`** (PLA, satin, ~35 min): ni ringer A–I, 18,0–20,0 mm i 0,25 mm-trinn.
    Ta av en hette og finn den **minste ringen som glir inn på røret**. Det er `tube_d`.
 2. Sett `tube_d` i `cap.scad`, bygg på nytt, print **én** hette og test før et helt sett.
-3. Sitter den for løst/stramt: juster `squeeze` (0,6 mm nå). Står den ikke flatt på gulvet: juster `floor_a`.
+3. Sitter den for løst/stramt: juster `squeeze` (0,4 mm nå). Står den ikke flatt på gulvet: juster `floor_a`.
 
 ## Printinnstillinger
 Åpne `out/<del>.3mf` i PrusaSlicer (innstillingene ligger i filen).
@@ -35,3 +35,4 @@ Bare meterstokk og bilder (se `ref_*.jpg`), ingen skyvelære. Alt under er **GUE
 ## Printlogg
 | Dato | Versjon | Resultat | Endring til neste |
 |------|---------|----------|-------------------|
+| 2026-12-22 | gauge A–I (PLA) | E (19,0) passer veldig bra, men stopper etter ~5 mm | tube_d = 19,0, squeeze 0,4, print én hette i TPU |
