@@ -15,7 +15,7 @@ Bare meterstokk og bilder (se `ref_*.jpg`), ingen skyvelære. Alt unntatt `tube_
 | Mål | Anslag | Kilde |
 |-----|--------|-------|
 | Rør ytterdiameter (`tube_d`) | **19,0 mm – målt** | målelære ring E; går ~5 mm inn og stopper, røret er litt tykkere lenger opp |
-| Skråvinkel gulvflate (`floor_a`) | 27° | original hette stående på gulvflaten: 25–30° |
+| Skråvinkel gulvflate (`floor_a`) | 20° | original liggende på siden: ~20°. v1 med 27° var tydelig for bratt |
 | Original hette | ca. 22–23 mm ytre, boring 19–20, ca. 25 mm lang, filt under | bilder |
 | Rørende | åpen, rett kuttet | bilder |
 
@@ -36,3 +36,4 @@ Bare meterstokk og bilder (se `ref_*.jpg`), ingen skyvelære. Alt unntatt `tube_
 | Dato | Versjon | Resultat | Endring til neste |
 |------|---------|----------|-------------------|
 | 2026-12-22 | gauge A–I (PLA) | E (19,0) passer veldig bra, men stopper etter ~5 mm | tube_d = 19,0, squeeze 0,4, print én hette i TPU |
+| 2026-12-22 | cap v1 (TPU): 27°, dybde 25 | ca. 40 mm lang mot ~26 for originalen, skråflaten brattere enn originalen (`ref_v1_vs_original.jpg`). Passform på røret ikke rapportert | v2: 20°, dybde 20 (ca. 32 mm lang) |
