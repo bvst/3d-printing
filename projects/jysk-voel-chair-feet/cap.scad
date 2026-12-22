@@ -1,4 +1,5 @@
-// tube_d measured with gauge ring E (2026-12-22). floor_a is still a photo estimate.
+// PROVEN by test print v2 (2026-12-22): sits hard on the tube. Values are frozen here;
+// _cap.scad uses no lib/common.scad tolerances, so recalibrating the lib does not change this part.
 include <_cap.scad>
 
 // ---------- Measured ----------------------------------------------

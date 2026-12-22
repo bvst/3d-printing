@@ -1,6 +1,6 @@
 # JYSK VOEL klappstol – endehetter til bakbeina
 
-**Type:** replica / forbedring  **Status:** testprint – print én `cap` i TPU
+**Type:** replica / forbedring  **Status:** hette v2 godkjent – print sett med `cap_plate`
 **Material:** TPU (hetter), PLA (målelære)   **Printer:** Prusa XL+ 2T, HF 0.4
 
 ## Mål
@@ -23,6 +23,7 @@ Bare meterstokk og bilder (se `ref_*.jpg`), ingen skyvelære. Alt unntatt `tube_
 1. **`out/gauge.3mf`** (PLA, satin, ~35 min): ni ringer A–I, 18,0–20,0 mm i 0,25 mm-trinn.
    Ta av en hette og finn den **minste ringen som glir inn på røret**. Det er `tube_d`.
 2. Sett `tube_d` i `cap.scad`, bygg på nytt, print **én** hette og test før et helt sett.
+   Sett: `out/cap_plate.3mf` = 4 hetter (2 stoler); endre `n_chairs` i `cap_plate.scad` for flere.
 3. Sitter den for løst/stramt: juster `squeeze` (0,4 mm nå). Står den ikke flatt på gulvet: juster `floor_a`.
 
 ## Printinnstillinger
@@ -39,3 +40,4 @@ Bare meterstokk og bilder (se `ref_*.jpg`), ingen skyvelære. Alt unntatt `tube_
 | 2026-12-22 | cap v1 (TPU): 27°, dybde 25 | ca. 40 mm lang mot ~26 for originalen, skråflaten brattere enn originalen (`ref_v1_vs_original.jpg`). Passform på røret ikke rapportert | v2: 20°, dybde 20 (ca. 32 mm lang) |
 | 2026-12-22 | cap v1 på røret | sitter greit, men leppa ved åpningen buler ut på én side (`ref_v1_on_tube_flared_lip.jpg`) | v2: øverste rille flyttet helt ut til åpningen, mindre innføringsfas (0,8) |
 | 2026-12-22 | cap v1 på stolen | står stabilt | v2 = v1 (27°, dybde 25) + leppefiks. Forsøket med 20°/dybde 20 er forkastet uten print |
+| 2026-12-22 | cap v2 (TPU) | sitter hardt og godt på røret, «faller nok ikke av» | ferdig: print sett. Klips til frambøylen gjenstår |
