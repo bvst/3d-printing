@@ -42,3 +42,4 @@ Bare meterstokk og bilder (se `ref_*.jpg`), ingen skyvelære. Alt unntatt `tube_
 | 2026-12-22 | cap v1 på stolen | står stabilt | v2 = v1 (27°, dybde 25) + leppefiks. Forsøket med 20°/dybde 20 er forkastet uten print |
 | 2026-12-22 | cap v1 (TPU), mer testing | sitter hardt og godt på røret, «faller nok ikke av» | v2 er IKKE printet ennå: print én v2 og sjekk leppa før sett |
 | 2026-12-23 | valg | eier foretrekker v1: enklere å sette på og sitter bra. Leppa buler litt på én side, godtatt | `_cap.scad` satt tilbake til v1 (fas 1,2, riller jevnt fordelt). v2 (rille ved åpningen) forkastet. Klips til frambøylen gjenstår |
+| 2026-12-23 | cap v2 (TPU) | fikk også leppe, og var tyngre å sette på enn v1 | rille ved åpningen hjalp ikke: årsaken til leppa er ikke funnet (kanskje skråstilt print). Ikke forfulgt videre |
