@@ -35,8 +35,13 @@ eps          = 0.01;
 // Pin along +X, D-flat facing up (+Z) so the cross hole prints vertical (round).
 // hole_abs > 0: absolute cross-hole diameter (e.g. measured roll pin), else hole_d * s.
 // d_shrink: make only the D end this much thinner (it must pass through the keyed hole).
-module pin(s = 1, tag = "", hole_abs = 0, d_shrink = 0) {
-    fd = flange_d * s;  ft = flange_t * s;  sd = shaft_d * s;  sl = shaft_len * s;
+// flange_s / len_s > 0: separate scale for the flange / the round shaft's length.
+// round_flange: full round flange (it must fill the spring bore). The shaft then hangs above
+// the bed, so the part needs supports (see slicer.ini).
+module pin(s = 1, tag = "", hole_abs = 0, d_shrink = 0, flange_s = 0, len_s = 0, round_flange = false) {
+    fs = flange_s > 0 ? flange_s : s;
+    fd = flange_d * fs;  ft = flange_t * fs;  sd = shaft_d * s;
+    sl = shaft_len * (len_s > 0 ? len_s : s);
     dl = d_len * s;     dw = d_width * s;   hd = hole_abs > 0 ? hole_abs : hole_d * s;   he = hole_from_end * s;
     r  = (sd - fit) / 2;
     rd = r - d_shrink / 2;        // radius of the D end
@@ -44,9 +49,10 @@ module pin(s = 1, tag = "", hole_abs = 0, d_shrink = 0) {
     fz = dw - fit - r - d_shrink; // height of the D-flat above the shaft axis
     xd = ft + sl;                 // start of the D-flat
     L  = xd + dl;
-    zb = -r + bed_flat;           // bed plane
+    zb = -r + bed_flat;           // flat under the shaft
+    zf = round_flange ? -fd/2 + bed_flat : zb;  // flat under the flange = bed plane
     w  = 2 * sqrt(rd*rd - (fz-zc)*(fz-zc)); // width of the flat
-    translate([0, 0, -zb]) difference() {
+    translate([0, 0, -zf]) difference() {
         union() {
             rotate([0, 90, 0]) cylinder(d = fd, h = ft + eps);
             translate([ft, 0, 0]) rotate([0, 90, 0]) cylinder(r = r, h = sl + eps);
@@ -67,15 +73,16 @@ module pin(s = 1, tag = "", hole_abs = 0, d_shrink = 0) {
                 translate([xd - eps, 0, zc]) rotate([0, 90, 0]) cylinder(r = rd, h = step_fillet + 2*eps);
             }
         }
-        // flat bottom (flange cut on the same plane; it still cannot pass a shaft-size hole)
-        translate([-1, -fd, zb - fd]) cube([L + 2, 2*fd, fd]);
+        // flat bottom under the flange and under the shaft (same plane unless round_flange)
+        translate([-1, -fd, zf - fd]) cube([ft + 1, 2*fd, fd]);
+        translate([ft, -fd, zb - fd]) cube([L + 1, 2*fd, fd]);
         // cross hole
         translate([L - he, 0, -r - 1]) cylinder(d = hd + pin_hole_comp, h = 2*r + 2);
         // letter on the outer flange face, readable when looking at the head
         if (tag != "")
-            translate([tag_depth, 0, (fd/2 + zb) / 2]) rotate([90, 0, -90])
+            translate([tag_depth, 0, (fd/2 + zf) / 2]) rotate([90, 0, -90])
                 linear_extrude(tag_depth + eps)
-                    text(tag, size = (fd/2 - zb) * 0.45, font = tag_font,
+                    text(tag, size = (fd/2 - zf) * 0.45, font = tag_font,
                          halign = "center", valign = "center");
     }
 }

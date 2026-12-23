@@ -1,6 +1,6 @@
 # LG GR-L207QVSK – plasttapp på isdispenserens motorhus
 
-**Type:** repair  **Status:** done – PETG-tapp (= M) printet, splinten passer (des. 2026)
+**Type:** repair  **Status:** test print – rund krage (N/O), venter på prøving i maskinen
 **Material:** PETG (tapp), PLA (målelære)   **Printer:** Prusa XL+ 2T, HF 0.4
 
 ## Mål
@@ -82,19 +82,19 @@ Deretter printes den endelige tappen i PETG.
 |---|---|---|
 | Testsett A–E (3 vegger, 10 %) | 55 min | ca. 57 min |
 | Én tapp i estimert størrelse, massiv (6 vegger, 100 %) | 21 min | 21 min |
-| Endelig tapp (= M), massiv | – | ca. 5 min |
+| N og O (begge), massive, med support | – | 12 min |
 | Målelære | 1 t 26 min | – |
 
 ## Utskrift
 | Del | Materiale | Ark | Orientering | Support |
 |-----|-----------|-----|-------------|---------|
-| pin (= M) | PETG, 6 vegger, 100 % fyll, uten brim | Teksturert PEI | Liggende, flaten opp (lagene går langs tappen) | Nei |
+| pin (N og O) | PETG, 6 vegger, 100 % fyll, 3 mm brim | Teksturert PEI | Liggende, flaten opp (lagene går langs tappen) | Ja, fra platen, under skaftet |
 | variants | PLA, 3 vegger, 10 %, 3 mm brim | Satin | Liggende som pin | Nei (brim mot lav heft) |
 | gauge | PLA, 3 vegger, 20 % | Satin | Flat | Nei |
 
 Hvorfor liggende: stående ville lagene gått på tvers ved D-trinnet, der originalen knakk.
-Tappen har en 0,4 mm flate i bunnen og samme flate på kragen så den ligger stødig uten support
-(kragen kan fortsatt ikke gå gjennom et hull på skaftets størrelse).
+Kragen skal fylle boringen og skyve på fjæren, så den må være rund (bare 0,4 mm flate mot platen).
+Skaftet henger derfor ca. 3 mm over platen og trenger support. A–M hadde krage kuttet i høyde med skaftet.
 Forsterkning: 0,6 mm hulkil ved D-trinnet, massiv PETG.
 
 ## Print-logg
@@ -105,3 +105,5 @@ Forsterkning: 0,6 mm hulkil ved D-trinnet, massiv PETG.
 | 2026-12 | splint_test | 2,6 mm passet best for splinten | `hole_abs = 2.6` |
 | 2026-12 | K–M (F, 2,6 mm hull, D-ende 0/−0,2/−0,4) | M passet i blokka, splinten gikk gjennom | Endelig = M |
 | 2026-12 | pin.scad (= M), PETG | Printet, splinten passer | Ferdig. Løs etter at limet er fjernet? → L (`d_shrink = 0.2`) |
+| 2026-12-23 | M (PETG) + G/H i boringen | Flat krage lar fjæren slippe forbi. G-krage (11,9 mm) passer, H (13,3 mm) er for stor | Rund G-krage på M-skaft |
+| | N / O, PETG | N: skaftlengde som G (total 36,8 mm). O: som M (34,0 mm). Ellers like | |

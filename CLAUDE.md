@@ -51,3 +51,5 @@ accessories that complement things the owner already has. See README.md for the 
 - Old glue in a mating hole changes the fit: ask about earlier repair attempts.
 - A part proven by a fit test keeps the tolerances it was printed with: freeze them in the part's own file
   (see `_pin.scad`), so recalibrating `lib/common.scad` later doesn't silently change it.
+- **Ask what every face does before cutting a print flat into it.** The pin's flange was cut flat to avoid supports,
+  but it had to fill a bore and push a spring. Ask what each feature touches, and test the whole assembly, not one hole.
