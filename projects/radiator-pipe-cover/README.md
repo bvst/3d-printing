@@ -2,7 +2,7 @@
 
 **Type:** accessory
 **Status:** test print (template first; three dimensions are estimates)
-**Material:** PETG (heating pipes can get hot enough to soften PLA). Template: PLA.
+**Material:** PETG (heating pipes can get hot enough to soften PLA). Template: also PETG (same sheet as TPU, no sheet swap).
 **Printer:** Prusa XL+ 2T
 
 ## Goal
@@ -38,7 +38,7 @@ Open `out/template.3mf` first, then `out/cover.3mf`, in PrusaSlicer.
 
 | Part | Material | Sheet | Orientation | Supports | Time |
 |------|----------|-------|-------------|----------|------|
-| template | PLA | Satin | flat, numbers up | none | ~16 min |
+| template | PETG | Textured | flat, numbers up | none | ~16 min |
 | cover (cap + strip) | PETG | Textured | cap upside down, strip flat | none | ~30 min |
 
 ## Print log
