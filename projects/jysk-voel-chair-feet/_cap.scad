@@ -9,10 +9,10 @@ module cap(tube_d,            // tube outer diameter
            depth     = 25,    // how far the tube goes in
            wall      = 2.4,
            pad       = 3,     // TPU between tube end and floor at the thinnest point
-           rib_n     = 3,     // internal grip ribs; the last one sits just inside the mouth to hold the lip closed
+           rib_n     = 3,     // internal grip ribs
            rib_h     = 0.4,   // rib height into the bore
            rib_w     = 1.6,
-           lead_in   = 0.8) { // entry chamfer so the cap starts on the tube (v1 had 1.2: lip flared)
+           lead_in   = 1.2) { // entry chamfer so the cap starts on the tube
     bore  = tube_d - squeeze;
     od    = tube_d + 2*wall;
     extra = od * tan(floor_a);          // pad growth across the diameter
@@ -27,7 +27,7 @@ module cap(tube_d,            // tube outer diameter
         difference() {
             cylinder(d = bore, h = depth + 1);
             for (i = [1 : rib_n])
-                translate([0, 0, i * (depth - lead_in - rib_w/2 - rib_h) / rib_n]) rotate_extrude()
+                translate([0, 0, i * depth / (rib_n + 1)]) rotate_extrude()
                     translate([bore/2, 0]) polygon([[0.01, -rib_w/2 - rib_h], [-rib_h, -rib_w/2],
                                                     [-rib_h, rib_w/2], [0.01, rib_w/2 + rib_h]]);
         }

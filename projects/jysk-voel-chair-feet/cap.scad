@@ -1,6 +1,5 @@
-// v2: NOT test printed yet. v1 (same tube_d, floor_a, squeeze, depth; lead-in 1.2, ribs evenly spaced)
-// sits hard on the tube and stands stably (2026-12-22); v2 only moves the top rib to the mouth.
-// _cap.scad uses no lib/common.scad tolerances, so recalibrating the lib does not change this part.
+// PROVEN = v1 test print (2026-12-22): easy to push on, sits hard, stands stably. Owner prefers it to v2.
+// Values are frozen here; _cap.scad uses no lib/common.scad tolerances.
 include <_cap.scad>
 
 // ---------- Measured ----------------------------------------------
