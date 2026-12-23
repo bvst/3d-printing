@@ -1,7 +1,7 @@
 # Radiator pipe cover
 
 **Type:** accessory
-**Status:** fitted, works; optional tighter version if the gap around the pipes bothers
+**Status:** v2 fitted and works; v3 (tighter) not printed yet
 **Material:** PETG (heating pipes can get hot enough to soften PLA). Template: also PETG (same sheet as TPU, no sheet swap).
 **Printer:** Prusa XL+ 2T
 
@@ -9,7 +9,7 @@
 Cover the cut-out in the floor around the two radiator pipes. The existing grey cover is too small
 and leaves a gap at the front. Fitted without disconnecting the pipes:
 
-1. `strip` slides in sideways behind the pipes, blocks up, flat against the wall.
+1. `strip` slides in sideways **from the right** behind the pipes, blocks up, flat against the wall.
 2. `cap` slides in from the front, over the strip, until it meets the wall.
 
 A bit of double-sided tape under the cap's edge holds it if needed. Don't glue: leave access to the pipes.
@@ -20,13 +20,13 @@ From photos, perspective-corrected against the printed template and a folding ru
 | What | Value | Certainty |
 |------|-------|-----------|
 | Pipe diameter `pipe_d` | 15 mm | good |
-| Pipe centre to centre `pipe_cc` | 37 mm | GUESS - verify (36.2 and 38.3 in two photos) |
-| Wall to pipe centre `pipe_y` | 20.5 mm | GUESS - verify (18-23) |
+| Pipe centre to centre `pipe_cc` | 36.4 mm | +-0.3, photo of the fitted v2 cover |
+| Wall to pipe centre `pipe_y` | left 19.6, right 21.2 mm | +-0.3, same photo |
 | Plastic sleeves above the floor | 5-11 mm | approx.; the cover goes over them (12.6 mm free inside) |
 | Floor to nuts | ~38 mm | approx.; cover is 15 mm high |
 | Cut-out along / out from the wall | ~61 / 37-43 mm | approx. |
 
-The slots are 18.5 mm wide to absorb the uncertainty in the pipe positions.
+The slots are 16.8 mm wide (0.9 mm air each side); 1.5 mm between the blocks and the pipes.
 
 ## Print settings
 Open `out/cover.3mf` in PrusaSlicer. (`template` was the measuring aid and is done.)
@@ -34,7 +34,7 @@ Open `out/cover.3mf` in PrusaSlicer. (`template` was the measuring aid and is do
 | Part | Material | Sheet | Orientation | Supports | Time |
 |------|----------|-------|-------------|----------|------|
 | template | PETG | Textured | flat, numbers up | none | ~16 min |
-| cover (cap + strip) | PETG | Textured | cap upside down, strip flat | none | ~37 min |
+| cover (cap + strip) | PETG | Textured | cap upside down, strip flat | none | ~38 min |
 
 ## Print log
 | Date | Version | Result | Change for next |
