@@ -30,6 +30,7 @@ strip_gap  = 1.5;            // top of the blocks to pipe
 lip_t      = 1.2;            // vertical edge of the block tops, above a 45 deg ramp
 block_d    = [for (y = pipe_y) y - pipe_d/2 - strip_gap];
 strip_side = 0.5;            // strip to inside of skirt, each side
+block_fit  = 0.35;           // blocks in slots, total. Frozen at the tested value (was FIT_LOOSE)
 
 // Straight at the wall, round corners towards the room. i = inset from sides and front.
 module outline(w, d, i = 0) {
@@ -64,7 +65,7 @@ module cap() difference() {
 module strip() {
     w = cap_w - 2*skirt - 2*strip_side;
     translate([-w/2, -strip_d, 0]) cube([w, strip_d, strip_t]);
-    bw = slot_w - FIT_LOOSE;
+    bw = slot_w - block_fit;
     for (i = [0, 1]) let (out = block_d[i] - strip_d)
         translate([(2*i - 1)*pipe_cc/2 - bw/2, 0, 0]) rotate([90, 0, 90]) linear_extrude(bw)
             polygon([[0, 0], [-strip_d, 0], [-strip_d, cap_h - lip_t - out],
