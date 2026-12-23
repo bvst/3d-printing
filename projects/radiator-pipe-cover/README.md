@@ -1,7 +1,7 @@
 # Radiator pipe cover
 
 **Type:** accessory
-**Status:** test print (template first; three dimensions are estimates)
+**Status:** test print (template tried; cover not printed yet)
 **Material:** PETG (heating pipes can get hot enough to soften PLA). Template: also PETG (same sheet as TPU, no sheet swap).
 **Printer:** Prusa XL+ 2T
 
@@ -14,33 +14,29 @@ and leaves a gap at the front. Fitted without disconnecting the pipes:
 
 A bit of double-sided tape under the cap's edge holds it if needed. Don't glue: leave access to the pipes.
 
-## Measurements (read from photos, folding rule in frame)
+## Measurements
+From photos, perspective-corrected against the printed template and a folding rule.
+
 | What | Value | Certainty |
 |------|-------|-----------|
-| Cut-out along the wall | ~57 mm | ok, 11.5 mm overlap each side |
-| Cut-out out from the wall | 37-43 mm | ok, 12 mm or more overlap |
-| Pipe diameter `pipe_d` | 15 mm | GUESS - verify (standard size) |
-| Pipe centre to centre `pipe_cc` | 36 mm | GUESS - verify |
-| Wall to pipe centre `pipe_y` | 22 mm | GUESS - verify (photos say 18-25) |
+| Pipe diameter `pipe_d` | 15 mm | good |
+| Pipe centre to centre `pipe_cc` | 37 mm | GUESS - verify (36.2 and 38.3 in two photos) |
+| Wall to pipe centre `pipe_y` | 20.5 mm | GUESS - verify (18-23) |
+| Plastic sleeves above the floor | 5-11 mm | approx.; the cover goes over them (12.6 mm free inside) |
+| Floor to nuts | ~38 mm | approx.; cover is 15 mm high |
+| Cut-out along / out from the wall | ~61 / 37-43 mm | approx. |
 
-### Using the template
-Remove the old cover. Lay the template on the floor, numbers up, and slide it in from the front
-until it touches the wall, left pipe in the narrow slot. Read:
-- **A**: number level with the front of the left pipe -> `pipe_y = A - pipe_d/2` (expected ~29.5)
-- **B**: number level with the right edge of the right pipe, left pipe centred in its slot -> `pipe_cc = B`
-  (expected ~36; the long ticks are 32, 36 and 40)
-- Does the outline cover the whole cut-out? Does it catch on the plastic sleeves?
-
-Put the values in `_part.scad` and rebuild.
+The slots are 18.5 mm wide to absorb the uncertainty in the pipe positions.
 
 ## Print settings
-Open `out/template.3mf` first, then `out/cover.3mf`, in PrusaSlicer.
+Open `out/cover.3mf` in PrusaSlicer. (`template` was the measuring aid and is done.)
 
 | Part | Material | Sheet | Orientation | Supports | Time |
 |------|----------|-------|-------------|----------|------|
 | template | PETG | Textured | flat, numbers up | none | ~16 min |
-| cover (cap + strip) | PETG | Textured | cap upside down, strip flat | none | ~30 min |
+| cover (cap + strip) | PETG | Textured | cap upside down, strip flat | none | ~37 min |
 
 ## Print log
 | Date | Version | Result | Change for next |
 |------|---------|--------|-----------------|
+| 2026-12-23 | template | 16 mm slot fits the copper but is too tight on the white sleeves, which rise above the floor | cover raised 8 -> 15 mm to go over the sleeves, wider slots and footprint |
