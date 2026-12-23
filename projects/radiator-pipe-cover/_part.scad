@@ -4,26 +4,28 @@
 // Installed coordinates: wall at y=0, room towards -y, floor at z=0, x=0 midway between pipes.
 include <../../lib/common.scad>
 
-// ---------- Measured (read from photos with a folding rule) -----
-pipe_d  = 15;   // GUESS - verify: copper pipe, standard 15 mm
-pipe_cc = 36;   // GUESS - verify: centre to centre (template: number at the right pipe)
-pipe_y  = 22;   // GUESS - verify: wall to pipe centre (template: reading minus pipe_d/2)
-hole_w  = 57;   // floor cut-out along the wall, approx.
-hole_d  = 43;   // floor cut-out out from the wall, approx. (photos say 37-43)
+// ---------- Measured (photos with template and folding rule, perspective-corrected) -----
+pipe_d   = 15;    // copper pipe; fits the 16 mm template slot
+pipe_cc  = 37;    // GUESS - verify: centre to centre (photos: 36.2 and 38.3)
+pipe_y   = 20.5;  // GUESS - verify: wall to pipe centre (photos: 18-23)
+sleeve_h = 11;    // plastic sleeves rise 5-11 mm above the floor, thicker than 16 mm
+nut_h    = 38;    // floor to underside of nuts, approx.
+hole_w   = 61;    // floor cut-out along the wall, approx.
+hole_d   = 43;    // floor cut-out out from the wall, approx. (photos: 37-43)
 
 // ---------- Design choices --------------------------------------
-overlap_x  = 11.5;  // cover past the cut-out, each side
+overlap_x  = 12;    // cover past the cut-out, each side
 overlap_y  = 12;    // cover past the cut-out, front
 cap_w      = hole_w + 2*overlap_x;
 cap_d      = hole_d + overlap_y;
-cap_h      = 8;     // nuts start approx. 20 mm above the floor
 top_t      = 2.4;
+cap_h      = sleeve_h + 1.6 + top_t;  // clears the sleeves underneath, well below nut_h
 skirt      = 2.4;
 corner_r   = 14;
-chamfer    = 2;
-slot_w     = pipe_d + 2;     // 1 mm air each side: takes up error and heat expansion
+chamfer    = 3;
+slot_w     = pipe_d + 3.5;   // 1.75 mm air each side: takes up measuring error and heat expansion
 strip_t    = 2.4;
-strip_gap  = 2;              // strip to pipe: room for the plastic sleeve
+strip_gap  = 3.5;            // strip to pipe: room for the plastic sleeve and error in pipe_y
 strip_d    = pipe_y - pipe_d/2 - strip_gap;
 strip_side = 0.5;            // strip to inside of skirt, each side
 

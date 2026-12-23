@@ -1,6 +1,8 @@
 // Measuring template: same footprint as the cover. Slide in from the front until it
 // touches the wall, left pipe in the narrow slot. Print first.
 include <_part.scad>
+// Frozen at the values it was printed with (2026-12-23).
+pipe_cc = 36; hole_w = 57; overlap_x = 11.5;
 t        = 1.6;
 engrave  = 0.6;
 x_left   = -pipe_cc/2;
