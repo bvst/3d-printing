@@ -1,7 +1,7 @@
 # Radiator pipe cover
 
 **Type:** accessory
-**Status:** v2 fitted and works; v3 (tighter) not printed yet
+**Status:** done (v3 fitted)
 **Material:** PETG (heating pipes can get hot enough to soften PLA). Template: also PETG (same sheet as TPU, no sheet swap).
 **Printer:** Prusa XL+ 2T
 
@@ -41,3 +41,4 @@ Open `out/cover.3mf` in PrusaSlicer. (`template` was the measuring aid and is do
 |------|---------|--------|-----------------|
 | 2026-12-23 | template | 16 mm slot fits the copper but is too tight on the white sleeves, which rise above the floor | cover raised 8 -> 15 mm to go over the sleeves, wider slots and footprint |
 | 2026-12-23 | cover, 15 mm high, 18.5 mm slots | fits: flush with the wall, flat on the floor, clears the sleeves, hides the cut-out. Pipes sit near the front of the slots; some gap at the sides and behind | optional: narrower slots, strip closer to the pipes |
+| 2026-12-23 | v3: 16.8 mm slots placed per pipe, blocks 1.5 mm from the pipes | fits very well | - |
