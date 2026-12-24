@@ -19,6 +19,12 @@ spools are not registered yet.
 - Spool 200 x 65 mm, inside diameter 52.8 mm.
 
 ## Slicer settings
-The .3mf files use Prusa's Generic PLA / Generic PETG presets (see `slicer/README.md`). Not yet tested with
-these spools. Presets use PLA 230/225 C nozzle (first/other layers), 60 C bed; PETG 250 C nozzle, 80 C bed.
-Clas Ohlson's own temperature range is not known yet: check the temperature range on the spool or box, and note any changes that were needed here.
+| Filament | Nozzle, from the box | Nozzle we use | Bed (not on the box) | Max flow |
+|----------|----------------------|---------------|----------------------|----------|
+| Clas Ohlson PLA  | 190-220 C | 220 C | 60 C | 15 mm3/s (guess) |
+| Clas Ohlson PETG | 220-245 C | 245 C | 80 C | 12 mm3/s (guess) |
+| Generic PLA preset  | - | 230 C first layer, then 225 C | 60 C | 21 mm3/s |
+| Generic PETG preset | - | 250 C | 80 C | 18 mm3/s |
+
+Generic is the default. For Clas Ohlson spools put `# filament = clas-ohlson` in the project's `slicer.ini` and
+rebuild. Not yet test printed: note any changes that were needed here.
