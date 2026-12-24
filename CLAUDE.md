@@ -11,6 +11,8 @@ accessories that complement things the owner already has. See README.md for the 
 - Sheets: **Satin** (smooth, glossy-ish bottom; default for PLA) and **Textured powder-coated PEI**
   (textured bottom, releases PETG easily; good for TPU too).
 - Materials on hand: **PLA, PETG, TPU**. No ASA/ABS -> for outdoor/car parts use PETG.
+- Spools and colours are listed in `FILAMENT.md`: suggest colours from there, and update it when the owner
+  buys or finishes a spool.
 - Always state in the project README: material, sheet, orientation, supports.
 - PETG on satin: use glue stick as a separator (it can bond too hard). Prefer textured for PETG.
 - The owner writes in Norwegian: reply in Norwegian; code/comments may stay in English.

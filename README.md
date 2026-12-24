@@ -30,6 +30,7 @@ scripts/estimate_time.py  print time + grams for a built .3mf
 scripts/make_3mf.py    STL + settings -> PrusaSlicer project (.3mf)
 slicer/                Prusa XL presets for PLA / PETG / TPU
 templates/             measurement sheet
+FILAMENT.md            spools and colours on hand
 projects/_template/    copy this to start a new project
 projects/<name>/       one folder per object (README, measurements, .scad, out/)
 ```
@@ -37,6 +38,7 @@ projects/<name>/       one folder per object (README, measurements, .scad, out/)
 ## Printer
 
 Prusa XL+ Dual-Head (2T, HF 0.4 nozzles, enclosure, 360 × 360 × 360 mm), Satin and Textured PEI sheets. Materials: PLA, PETG, TPU.
+Spools and colours on hand: [FILAMENT.md](FILAMENT.md).
 
 | Material | Use for | Sheet |
 |----------|---------|-------|
