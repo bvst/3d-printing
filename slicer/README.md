@@ -12,6 +12,15 @@
 Open that file in PrusaSlicer → everything is already selected → **Slice** → **Send/Export**.
 Overrides show as "(modified)" in PrusaSlicer; that is expected.
 
+## Filament brands
+Without a brand line, the generic presets above are used. For a Clas Ohlson spool, add this to the project's
+`slicer.ini` next to the material line, then rebuild:
+```
+# filament = clas-ohlson
+```
+That puts `filament_clas-ohlson_<material>.ini` (temperatures from the box, lower max flow) on top of the preset.
+New brand: add `filament_<brand>_<material>.ini`.
+
 Refresh after Prusa updates its profiles:
 ```
 git clone --depth 1 https://github.com/prusa3d/PrusaSlicer-settings-prusa-fff /tmp/p

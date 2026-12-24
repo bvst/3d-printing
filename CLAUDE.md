@@ -13,6 +13,8 @@ accessories that complement things the owner already has. See README.md for the 
 - Materials on hand: **PLA, PETG, TPU**. No ASA/ABS -> for outdoor/car parts use PETG.
 - Spools and colours are listed in `FILAMENT.md`: suggest colours from there, and update it when the owner
   buys or finishes a spool.
+- Printing with a Clas Ohlson spool: add `# filament = clas-ohlson` to the project's `slicer.ini` and rebuild
+  (their max temperature is below Prusa's generic presets). Ask which spool is used if it isn't clear.
 - Always state in the project README: material, sheet, orientation, supports.
 - PETG on satin: use glue stick as a separator (it can bond too hard). Prefer textured for PETG.
 - The owner writes in Norwegian: reply in Norwegian; code/comments may stay in English.
