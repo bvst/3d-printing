@@ -9,12 +9,13 @@ from concurrent.futures import ThreadPoolExecutor
 import manifold3d as mf, numpy as np, trimesh
 
 HERE = os.path.dirname(os.path.abspath(__file__))
+MIN_BEND = 24   # degrees every joint must reach
 SCAD = os.path.join(HERE, "dragon.scad")
 
 def main():
     with tempfile.TemporaryDirectory() as tmp:
         probe = os.path.join(tmp, "p.scad"); echo = os.path.join(tmp, "p.echo")
-        open(probe, "w").write(f'include <{HERE}/_dragon.scad>\necho(P=[for(i=[0:last]) pos(i)], B=bend, G=gap);\n')
+        open(probe, "w").write(f'include <{HERE}/_dragon.scad>\necho(P=[for(i=[0:last]) pos(i)], B=JOINT_BEND, G=JOINT_GAP);\n')
         subprocess.run(["openscad", "-o", echo, probe], check=True)
         t = open(echo).read()
         pos = eval(re.search(r"P = (\[.*?\])", t)[1]); bend = float(re.search(r"B = ([\d.]+)", t)[1])
@@ -33,14 +34,18 @@ def main():
     for i in range(len(parts) - 1):
         # piece i placed so its rear joint is at the origin; piece i+1 has its front joint there
         a = parts[i].translate((pos[i] - pos[i + 1], 0, 0)); b = parts[i + 1]
-        hit = {d: (a ^ b.rotate((0, 0, d))).volume() for d in (-bend, -bend / 2, 0, bend / 2, bend)}
+        free = 0   # largest angle (symmetric) the joint reaches before anything touches
+        for d in range(0, int(bend) + 1, 2):
+            if max((a ^ b.rotate((0, 0, s * d))).volume() for s in (-1, 1)) > 0.01:
+                break
+            free = d
         dist = a.min_gap(b, 3)
-        # Pulled 2 mm backwards / lifted / lowered it must collide, i.e. it is locked in.
+        # Moved 2 mm in any of these directions it must collide, i.e. it is locked in.
         lock = {n: (a ^ b.translate(v)).volume() for n, v in
-                {"pull": (-2, 0, 0), "up": (0, 0, 2), "down": (0, 0, -2)}.items()}
-        good = max(hit.values()) < 0.01 and dist > gap - 0.05 and min(lock.values()) > 0.5
+                {"pull": (-2, 0, 0), "up": (0, 0, 2), "down": (0, 0, -2), "back+down": (-2, 0, -2)}.items()}
+        good = free >= MIN_BEND and dist > gap - 0.05 and min(lock.values()) > 0.5
         ok &= good
-        print(f"joint {i}-{i+1}: gap {dist:.2f}  overlap when bent {max(hit.values()):.2f} mm3  "
+        print(f"joint {i}-{i+1}: gap {dist:.2f}  free to {free:2d} deg  "
               f"locked {', '.join(f'{k} {v:.1f}' for k, v in lock.items())}  {'ok' if good else 'FAIL'}")
     if len(sys.argv) > 1:
         rows, angle, at = [], 0.0, np.zeros(3)

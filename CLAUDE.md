@@ -52,6 +52,9 @@ accessories that complement things the owner already has. See README.md for the 
 - `fill_density = 100%` needs `fill_pattern = rectilinear` (the XL default "grid" can't do 100 %; 3MF export fails).
 - Print times: `python3 scripts/estimate_time.py projects/<name>/out/<part>.3mf` (local PrusaSlicer is older than
   the profiles, so it swaps the start G-code; add ~5 min). Give times for PLA vs PETG when asked.
+- **Bendy figures / print-in-place joints:** use `lib/flex_joint.scad` (how to use it, rules and test results are in its
+  header); `projects/articulated-dragon` is the example. Clearance alone doesn't decide strength: 0.5 mm moved best but
+  came off with a shallow lock, so deepen the lock instead of only tightening the gap. Log every new result in that header.
 - Old glue in a mating hole changes the fit: ask about earlier repair attempts.
 - A part proven by a fit test keeps the tolerances it was printed with: freeze them in the part's own file
   (see `_pin.scad`), so recalibrating `lib/common.scad` later doesn't silently change it.

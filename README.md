@@ -24,6 +24,7 @@ Parametric, measured, printable designs for three kinds of objects:
 
 ```
 lib/common.scad        tolerances (FIT_*), screw holes, nut traps, heat-set inserts, rounded boxes
+lib/flex_joint.scad    print-in-place joint for bendy figures, tested on this printer
 scripts/build.sh       render STL + PNG, run mesh checks
 scripts/check_stl.py   watertight / size / weight estimate
 scripts/estimate_time.py  print time + grams for a built .3mf
