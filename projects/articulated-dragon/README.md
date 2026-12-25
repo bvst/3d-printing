@@ -8,15 +8,15 @@
 
 ## Goal
 A bendy dragon for the kids. It prints in one piece with 11 working joints: no assembly, no supports.
-About 304 x 136 x 33 mm. Each joint turns 20 degrees to each side.
+About 305 x 136 x 34 mm. Scales, claws, teeth, slit eyes, ringed horns and folded wings are part of the model. Each joint turns 20 degrees to each side.
 
 ## Print settings
 Open the .3mf in PrusaSlicer (all settings are already in it).
 
 | File | What | Time | Filament |
 |------|------|------|----------|
-| `out/fit_test.3mf` | short chain, joints A / B / C. **Print first** | ~40 min | 14 g |
-| `out/dragon.3mf`   | the dragon | ~3 h | 70 g |
+| `out/fit_test.3mf` | short chain, joints A / B / C. **Print first** | ~55 min | 15 g |
+| `out/dragon.3mf`   | the dragon | ~4 h 25 min | 76 g |
 
 - Sheet: Satin, clean
 - Orientation: as modelled, flat on the bed
@@ -42,6 +42,7 @@ Choose the tightest one that moves freely. If it isn't B, set `gap` in `_dragon.
 ## Files
 - `_dragon.scad`: all geometry and design choices (piece list, widths, joint sizes)
 - `check_joints.py`: checks that pieces don't touch when straight or bent, and that every joint stays captive
+  (~1.5 min). A full `build.sh` takes about 15 min because of the scales; use `-D only=N` to render one piece.
 
 ## Print log
 | Date | Version | Result | Change for next |
