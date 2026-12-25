@@ -13,21 +13,26 @@ groove_d   = 0.6;   // depth of those lines
 scale_x    = 4.6;   // scale row spacing
 scale_y    = 6.4;   // scale width
 
-// Per piece: [joint radius at the piece's REAR, body width, kind]
+// How each joint moves: [clearance per side, degrees to each side]. GUESS - verify in the first dragon print.
+NECK = [0.50, 30];
+BODY = [0.40, 18];
+TAIL = [0.45, 28];
+
+// Per piece: [joint radius at the piece's REAR, body width, kind, movement of the REAR joint]
 // kind: 0 plain, 1 front legs, 2 wings, 3 hind legs.  Piece 0 is the head, the last one is the tail tip.
 pieces = [
-    [5.6,  0, 0],   // head
-    [5.8, 26, 0],
-    [6.2, 28, 0],
-    [6.5, 32, 1],   // front legs
-    [6.5, 34, 2],   // wings
-    [6.4, 34, 0],
-    [6.2, 33, 0],
-    [5.8, 31, 3],   // hind legs
-    [5.4, 27, 0],
-    [5.4, 25, 0],
-    [5.4, 24, 0],
-    [5.4,  0, 0]    // tail tip
+    [5.8,  0, 0, NECK],   // head
+    [5.8, 26, 0, NECK],
+    [6.2, 28, 0, NECK],
+    [6.5, 32, 1, BODY],   // front legs
+    [6.5, 34, 2, BODY],   // wings
+    [6.4, 34, 0, BODY],
+    [6.2, 33, 0, BODY],
+    [5.8, 31, 3, TAIL],   // hind legs
+    [5.4, 27, 0, TAIL],
+    [5.4, 25, 0, TAIL],
+    [5.4, 24, 0, TAIL],
+    [5.4,  0, 0]          // tail tip
 ];
 last = len(pieces) - 1;
 
@@ -147,7 +152,7 @@ module rib(a, b, r, h) hull() {
 }
 
 // ---------- Pieces (origin = front joint; the head's origin = its rear joint) ----------
-module body(Rf, Rr, w, kind = 0, g = JOINT_GAP, spike = true, tag = "") {
+module body(Rf, Rr, w, kind = 0, g = JOINT_GAP, bend = JOINT_BEND, spike = true, tag = "") {
     p = joint_pitch(Rf, Rr);
     h = joint_h((Rf + Rr) / 2);
     fx = -(joint_ro(Rf) + JOINT_FACE);             // front face on the centre line
@@ -165,7 +170,7 @@ module body(Rf, Rr, w, kind = 0, g = JOINT_GAP, spike = true, tag = "") {
             if (kind == 2) for (s = [-1, 1]) translate([-p * 0.55, 0, 0]) wing(s);
         }
         joint_front_cut(Rf);
-        translate([-p, 0, 0]) joint_socket_cut(Rr, g);
+        translate([-p, 0, 0]) joint_socket_cut(Rr, g, bend);
         if (tag != "") {
             translate([-100, -50, h - 1.2]) cube([200, 100, 20]);
             translate([-p + 1, 0, h - 1.8]) linear_extrude(5) rotate(-90)
@@ -175,7 +180,7 @@ module body(Rf, Rr, w, kind = 0, g = JOINT_GAP, spike = true, tag = "") {
     joint_knob(Rf);
 }
 
-module head(R) {
+module head(R, move) {
     $fn = 32;   // facets are small enough here, and it renders much faster
     difference() {
         union() {
@@ -201,7 +206,7 @@ module head(R) {
                 }
             }
         }
-        joint_socket_cut(R, JOINT_GAP, $fn = 48);
+        joint_socket_cut(R, move[0], move[1], $fn = 48);
         for (s = [-1, 1]) scale([1, s, 1]) {
             translate([46.5, 5.5, 10.5]) rotate([0, 90, 20]) cylinder(r = 1.1, h = 6, center = true);
             translate([24, 9.5, 12.5]) rotate(62) translate([4.6, 0, 0.2])         // slit pupils
@@ -254,7 +259,7 @@ module tail(R) {
 }
 
 module piece(i) {
-    if (i == 0) head(rear(0));
+    if (i == 0) head(rear(0), pieces[0][3]);
     else if (i == last) tail(front(i));
-    else body(front(i), rear(i), pieces[i][1], pieces[i][2]);
+    else body(front(i), rear(i), pieces[i][1], pieces[i][2], pieces[i][3][0], pieces[i][3][1]);
 }

@@ -33,10 +33,11 @@
 //
 // RULES OF THUMB
 //   - R >= 5.4 (the smallest size tested). Smaller knobs have less ledge left.
+//   - Not every joint needs the same movement: loose neck (0.50, 30 deg), stiffer body (0.40, 18 deg), tail in between.
 //   - Other material, nozzle or brand: print a new ladder first (see fit_test_def.scad in the dragon project).
 //   - No supports, no brim inside the joints. Let the bed cool, then work each joint loose gently.
 
-JOINT_GAP  = 0.40;  // clearance per side. Update when the D/E/F result is in
+JOINT_GAP  = 0.45;  // clearance per side. GUESS - verify: "E", chosen before the D/E/F ladder was printed
 JOINT_LIP  = 2.8;   // ledge that keeps the knob from dropping out
 JOINT_BEND = 30;    // degrees to each side
 JOINT_WALL = 2.4;   // wall around the socket
@@ -61,13 +62,14 @@ module joint_knob(R) {
     translate([-len, -joint_neck_w(R) / 2, 0]) cube([len, joint_neck_w(R), joint_neck_h(R)]);
 }
 
-module joint_socket_cut(R, gap = JOINT_GAP) {
+// gap and bend can differ per joint: e.g. a loose neck and a stiffer body.
+module joint_socket_cut(R, gap = JOINT_GAP, bend = JOINT_BEND) {
     joint_spin() offset(delta = gap) joint_profile(R);
     translate([0, 0, -1]) cylinder(r = R - JOINT_LIP + gap + 0.5, h = 1.4);   // first layers squash outwards
     w = joint_neck_w(R) / 2 + gap;
-    L = (joint_ro(R) + 1) / cos(JOINT_BEND) + 3;
+    L = (joint_ro(R) + 1) / cos(bend) + 3;
     translate([0, 0, -1]) linear_extrude(joint_neck_h(R) + gap + 0.2 + 1)
-        hull() for (a = [-JOINT_BEND, JOINT_BEND]) rotate(a) translate([-L, -w]) square([L, 2 * w]);
+        hull() for (a = [-bend, bend]) rotate(a) translate([-L, -w]) square([L, 2 * w]);
 }
 
 module joint_front_cut(R) translate([0, 0, -1]) cylinder(r = joint_ro(R) + JOINT_FACE, h = 80);
