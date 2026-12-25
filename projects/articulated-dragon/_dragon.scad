@@ -11,10 +11,14 @@ bend       = 20;    // degrees each joint can turn to each side
 face_gap   = 0.9;   // clearance between neighbouring bodies
 sock_wall  = 2.4;   // wall around each socket
 core       = 4;     // solid length between a piece's front face and its socket
-fin_up     = 8;     // height of the back spikes
+fin_up     = 1.7;   // height of the back spikes, x joint radius
+groove     = 0.8;   // width of the lines between scales (2 x nozzle)
+groove_d   = 0.6;   // depth of those lines
+scale_x    = 4.6;   // scale row spacing
+scale_y    = 6.4;   // scale width
 
 // Per piece: [joint radius at the piece's REAR, body width, kind]
-// kind: 0 plain, 1 legs, 2 wings.  Piece 0 is the head, the last one is the tail tip.
+// kind: 0 plain, 1 front legs, 2 wings, 3 hind legs.  Piece 0 is the head, the last one is the tail tip.
 pieces = [
     [5.6,  0, 0],   // head
     [5.8, 26, 0],
@@ -23,7 +27,7 @@ pieces = [
     [6.5, 34, 2],   // wings
     [6.4, 34, 0],
     [6.2, 33, 0],
-    [5.8, 31, 1],   // hind legs
+    [5.8, 31, 3],   // hind legs
     [5.4, 27, 0],
     [5.0, 24, 0],
     [4.6, 22, 0],
@@ -44,9 +48,29 @@ module dome(h, k, z0 = 5) {
     hull() {
         linear_extrude(0.01) offset(r = -0.8) children();
         translate([0, 0, 0.8]) linear_extrude(z0 - 0.8) children();
-        for (t = [0.3, 0.5, 0.7, 0.85, 0.95, 1])
+        for (t = [0.2, 0.35, 0.5, 0.62, 0.74, 0.84, 0.92, 0.97, 1])
             translate([0, 0, z0 + (h - z0) * t - 0.01]) linear_extrude(0.01)
                 offset(r = -k * (1 - sqrt(1 - t * t * 0.97))) children();
+    }
+}
+
+// Rows of U-shaped lines, tips towards the tail.
+module scale_lines(x0, x1, w) {
+    rows = ceil((x1 - x0) / scale_x); cols = ceil(w / scale_y / 2) + 1;
+    r = scale_y / 2 + groove / 2;
+    for (i = [0 : rows], j = [-cols : cols])
+        translate([x0 + i * scale_x, (j + (i % 2) / 2) * scale_y]) difference() {
+            circle(r = r, $fn = 24);
+            circle(r = r - groove, $fn = 24);
+            translate([0, -r - 1]) square(2 * r + 2);
+        }
+}
+// Like dome(), with scales engraved from x0 to x1. The lowest 2.4 mm stay smooth for a clean first layer.
+module scaly(h, k, z0 = 5, x0, x1, w) difference() {
+    dome(h, k, z0) children();
+    difference() {
+        translate([0, 0, 2.4]) linear_extrude(h) scale_lines(x0, x1, w);
+        dome(h - groove_d, k, z0) offset(delta = -groove_d) children();
     }
 }
 
@@ -74,28 +98,47 @@ module socket_cut(R, g) {
 
 module front_cut(R) translate([0, 0, -1]) cylinder(r = ro(R) + face_gap, h = 80);
 
-module fin(h, len) {                       // blunt spike on the back
-    hull() {
-        translate([-len / 2, -2.5, h - 4]) cube([len, 5, 1]);
-        translate([-len / 2 + 2, 0, h + fin_up - 2]) sphere(r = 1.8, $fn = 24);
+// Swept-back spike on the back, thinner towards the top. Its tip stays above its base: no overhang.
+module fin(h, len, up) {
+    intersection() {
+        rotate([90, 0, 0]) linear_extrude(10, center = true) offset(r = 1) offset(delta = -1) polygon([
+            [len / 2, h - 4], [len / 2, h - 0.5], [len * 0.18, h + up * 0.28], [-len * 0.12, h + up * 0.68],
+            [-len * 0.36, h + up], [-len / 2, h + up * 0.95], [-len * 0.40, h + up * 0.45], [-len / 2, h], [-len / 2, h - 4]]);
+        hull() {
+            translate([-len, -2.8, h - 5]) cube([2 * len, 5.6, 5]);
+            translate([-len, -1.2, h + up]) cube([2 * len, 2.4, 0.1]);
+        }
     }
 }
+module nub(x, y, z, r = 2, up = 3.5) hull() {      // small blunt spike
+    translate([x, y, z]) sphere(r = r, $fn = 16);
+    translate([x - up * 0.7, y, z + up]) sphere(r = r * 0.55, $fn = 16);
+}
 
-module leg(s) {                            // s = 1 left, -1 right
+module leg(s, spur) {                      // s = 1 left, -1 right
     scale([1, s, 1]) {
-        hull() {                           // thigh
-            translate([0, 4, 0])  cylinder(r1 = 6, r2 = 4, h = 11);
-            translate([-3, 13, 0]) cylinder(r1 = 6.5, r2 = 4, h = 10);
+        scaly(11.5, 3, 6, -12, 10, 40) hull() {                    // thigh
+            translate([0, 4]) circle(r = 6);
+            translate([-3, 13]) circle(r = 6.5);
         }
-        hull() {                           // shin
-            translate([-3, 14, 0]) cylinder(r1 = 5.5, r2 = 3.5, h = 8);
-            translate([5, 19, 0]) cylinder(r1 = 5, r2 = 3.5, h = 6);
+        scaly(8.5, 2.5, 4, -12, 12, 50) hull() {                   // shin
+            translate([-3, 14]) circle(r = 5.5);
+            translate([5, 19]) circle(r = 4.6);
         }
-        for (a = [-28, 0, 28])             // toes
-            translate([5, 19, 0]) rotate(a) hull() {
-                cylinder(r = 3, h = 4.5);
-                translate([8.5, 0, 0]) cylinder(r1 = 2.2, r2 = 1.4, h = 3);
+        if (spur) hull() {                                          // elbow spur (hind legs only: hits the wing in front)
+            translate([-5, 16, 0]) cylinder(r1 = 3.5, r2 = 2.5, h = 6);
+            translate([-5.5, 23.5, 0]) cylinder(r1 = 1.6, r2 = 1, h = 3.5);
+        }
+        for (a = [-32, 0, 32]) translate([5, 19, 0]) rotate(a) {    // toes: knuckle, then claw
+            hull() {
+                cylinder(r = 3, h = 5);
+                translate([6, 0, 0]) cylinder(r1 = 2.6, r2 = 1.9, h = 4.6);
             }
+            hull() {
+                translate([7, 0, 0]) cylinder(r1 = 1.9, r2 = 1.2, h = 3.6);
+                translate([11, 0, 0]) cylinder(r1 = 1.2, r2 = 0.8, h = 1.8);
+            }
+        }
     }
 }
 
@@ -108,11 +151,26 @@ module wing(s) scale([1, s, 1]) {
         // scalloped trailing edge
         for (i = [0 : len(wing_tips) - 2]) {
             a = wing_tips[i]; b = wing_tips[i + 1]; m = (a + b) / 2; d = b - a;
-            translate([m[0], m[1], -1]) cylinder(r = norm(d) * 0.36, h = 10);
+            translate([m[0], m[1], -1]) cylinder(r = norm(d) * 0.44, h = 10);
+            for (q = [0.3, 0.5, 0.7]) line(elbow, a + d * q, 3 - groove_d);   // folds in the skin
         }
+        for (q = [0.35, 0.65]) line([-3, 12], elbow + (wing_tips[3] - elbow) * q, 3 - groove_d);
     }
     rib([-1, 8], elbow, 3.2, 7);
-    for (t = wing_tips) rib(elbow, t, 2.4, 5.5);
+    for (t = wing_tips) {
+        rib(elbow, t, 2.4, 5.5);
+        k = elbow + (t - elbow) * 0.5;                              // finger joints
+        translate([k[0], k[1], 0]) cylinder(r1 = 2.9, r2 = 1.6, h = 5.6);
+    }
+    translate([elbow[0], elbow[1], 0]) cylinder(r1 = 4, r2 = 2.4, h = 7.5);
+    hull() {                                                        // thumb claw
+        translate([elbow[0] + 1, elbow[1] + 1, 0]) cylinder(r1 = 2.6, r2 = 1.6, h = 6);
+        translate([elbow[0] + 3.5, elbow[1] + 9, 0]) cylinder(r1 = 1.4, r2 = 0.9, h = 3);
+    }
+}
+module line(a, b, z) translate([0, 0, z]) linear_extrude(5) hull() {
+    translate(a) circle(d = groove, $fn = 8);
+    translate(b) circle(d = groove, $fn = 8);
 }
 module rib(a, b, r, h) hull() {
     translate([a[0], a[1], 0]) cylinder(r1 = r, r2 = r * 0.5, h = h);
@@ -126,12 +184,15 @@ module body(Rf, Rr, w, kind = 0, g = gap, spike = true, tag = "") {
     fx = -(ro(Rf) + face_gap);             // front face on the centre line
     difference() {
         union() {
-            dome(h, 7) hull() {
+            scaly(h, 7, 5, -p - ro(Rr) + 2, 4, w) hull() {
                 translate([-p, 0]) circle(r = ro(Rr));
                 for (s = [-1, 1]) translate([-7, s * (w / 2 - 3)]) circle(r = 3);
             }
-            if (spike) translate([(fx - 1.5 - p - ro(Rr) * 0.6) / 2, 0, 0]) fin(h, p + ro(Rr) * 0.6 + fx - 1.5);
-            if (kind == 1) for (s = [-1, 1]) translate([-p * 0.46, s * (w / 2 - 6), 0]) leg(s);
+            if (spike) {
+                translate([(fx - 1 - p - ro(Rr) * 0.75) / 2, 0, 0]) fin(h, p + ro(Rr) * 0.75 + fx - 1, fin_up * Rr);
+                for (s = [-1, 1]) nub(-p + 1, s * Rr * 0.95, h - 1.8, Rr * 0.3, Rr * 0.6);
+            }
+            if (kind == 1 || kind == 3) for (s = [-1, 1]) translate([-p * 0.46, s * (w / 2 - 6), 0]) leg(s, kind == 3);
             if (kind == 2) for (s = [-1, 1]) translate([-p * 0.55, 0, 0]) wing(s);
         }
         front_cut(Rf);
@@ -146,60 +207,77 @@ module body(Rf, Rr, w, kind = 0, g = gap, spike = true, tag = "") {
 }
 
 module head(R) {
-    $fn = 28;   // facets are small enough here, and it renders much faster
+    $fn = 32;   // facets are small enough here, and it renders much faster
     difference() {
         union() {
-            dome(18, 8) hull() { circle(r = ro(R), $fn = 48); translate([17, 0]) scale([1, 1.2]) circle(r = 13); }
-            dome(12, 5) hull() {
-                translate([18, 0]) circle(r = 11);
-                for (s = [-1, 1]) translate([43, s * 4.5]) circle(r = 5.5);
-            }
+            scaly(18, 8, 5, -1, 30, 32) hull() { circle(r = ro(R), $fn = 48); translate([17, 0]) scale([1, 1.2]) circle(r = 13); }
+            scaly(12.5, 5, 7, 24, 41, 24) snout();
+            translate([37, 0, 0]) fin(12.3, 9, 5.5);                               // nose horn
+            translate([15, 0, 0]) fin(17.8, 15, 6);                                // crest
+            translate([1, 0, 0]) fin(17.8, 11, 7.5);
             for (s = [-1, 1]) scale([1, s, 1]) {
-                translate([43, 5, 10]) sphere(r = 3.4);                        // nostrils
-                translate([24, 9.5, 12.5]) sphere(r = 4.2);                    // eyes
+                translate([43, 5, 10]) sphere(r = 3.6);                        // nostrils
+                translate([24, 9.5, 12.5]) sphere(r = 4.6);                    // eyes
                 hull() {                                                       // brows
                     translate([28, 7.5, 15]) sphere(r = 1.8);
                     translate([15, 11, 17]) sphere(r = 2.6);
                 }
-                hull() {                                                       // horns
-                    translate([13, 7.5, 13]) sphere(r = 4.5);
-                    translate([-3, 12, 31]) sphere(r = 2);
-                }
+                horn();
+                for (x = [27, 31, 35, 39]) translate([x, 10.7 - 0.04 * (x - 20), 3])  // teeth
+                    cylinder(r1 = 0.5, r2 = 1.5, h = 3);
+                translate([48, 3.6, 2.6]) cylinder(r1 = 0.5, r2 = 1.7, h = 3.4);
                 for (q = [[16, 4], [10, 2]]) hull() {                           // cheek frills
-                    translate([q[0], 8, 0]) cylinder(r = 4, h = 8);
-                    translate([q[0] - 7, 15 + q[1], 0]) cylinder(r1 = 2, r2 = 1.5, h = 4);
+                    translate([q[0], 8, 0]) cylinder(r1 = 4, r2 = 2, h = 9);
+                    translate([q[0] - 7, 15 + q[1], 0]) cylinder(r1 = 1.7, r2 = 1, h = 3.5);
                 }
             }
         }
         socket_cut(R, gap, $fn = 48);
         for (s = [-1, 1]) scale([1, s, 1]) {
             translate([46.5, 5.5, 10.5]) rotate([0, 90, 20]) cylinder(r = 1.1, h = 6, center = true);
-            translate([25.8, 13.2, 13.2]) sphere(r = 1.5);                     // pupils
+            translate([24, 9.5, 12.5]) rotate(62) translate([4.6, 0, 0.2])         // slit pupils
+                scale([1, 0.55, 1.9]) sphere(r = 1.3);
         }
         // smile
         translate([0, 0, 5]) linear_extrude(1) difference() {
             translate([24, -20]) square([40, 40]);
-            offset(delta = -1) hull() {
-                translate([18, 0]) circle(r = 11);
-                for (s = [-1, 1]) translate([43, s * 4.5]) circle(r = 5.5);
+            offset(delta = -1) snout();
+            for (s = [-1, 1]) {                                            // keep the teeth whole
+                for (x = [27, 31, 35, 39]) translate([x, s * (10.7 - 0.04 * (x - 20))]) circle(r = 1.7);
+                translate([48, s * 3.6]) circle(r = 1.9);
             }
         }
+    }
+}
+module snout() hull() {
+    translate([18, 0]) circle(r = 11);
+    for (s = [-1, 1]) translate([43, s * 4.5]) circle(r = 5.5);
+}
+// Curved, ringed horn: [x, y, z, radius] along its length, never flatter than ~45 deg.
+horn_path = [[13, 7.5, 13, 5.2], [9, 9, 18, 4.7], [5, 10.7, 23, 4.0], [1.5, 12.2, 27.5, 3.3], [-1, 13.3, 32, 2.4]];
+module horn() for (i = [0 : len(horn_path) - 2]) {
+    a = horn_path[i]; b = horn_path[i + 1];
+    hull() {
+        translate([a[0], a[1], a[2]]) sphere(r = a[3], $fn = 20);
+        translate([b[0], b[1], b[2]]) sphere(r = b[3] * 0.86, $fn = 20);
     }
 }
 
 module tail(R) {
     difference() {
         union() {
-            dome(ht(R) * 0.85, 4, 4) hull() {
+            scaly(ht(R) * 0.85, 4, 4, -31, 0, 20) hull() {
                 translate([-ro(R) - 3, 0]) circle(r = ro(R) + 1);
                 translate([-34, 0]) circle(r = 3.5);
             }
-            dome(6, 3, 3) hull() {             // heart/arrow tip, two convex halves
-                translate([-30, 11]) circle(r = 2.5); translate([-34, 0]) circle(r = 4); translate([-54, 0]) circle(r = 2.5);
+            for (s = [-1, 1]) scale([1, s, 1]) difference() {       // arrow tip, two convex halves
+                dome(6, 3, 3) hull() {
+                    translate([-30, 11]) circle(r = 2.5); translate([-34, 0]) circle(r = 4); translate([-54, 0]) circle(r = 2.5);
+                }
+                for (q = [0, 1, 2]) line([-35 - 5 * q, 1.5], [-35 - 5 * q + 6 , 9.5 - 1.5 * q], 6 - groove_d - 0.4);
             }
-            dome(6, 3, 3) hull() {
-                translate([-30, -11]) circle(r = 2.5); translate([-34, 0]) circle(r = 4); translate([-54, 0]) circle(r = 2.5);
-            }
+            rib([-32, 0], [-53, 0], 2.6, 8.5);
+            translate([-17, 0, 0]) fin(ht(R) * 0.85, 11, 6);
         }
         front_cut(R);
     }
