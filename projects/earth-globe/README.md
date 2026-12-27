@@ -26,7 +26,7 @@ Open `out/<part>.3mf` in PrusaSlicer. All parts: **PLA, satin sheet, no supports
 |------|-------------|------|----------|
 | `fit_test` | as placed | 31 min | 12 g |
 | `globe_north` | cut face down | 9 h 11 min | 177 g |
-| `globe_south` | cut face down (south pole up) | 9 h 55 min | 202 g |
+| `globe_south` | cut face down (south pole up) | 9 h 56 min | 203 g |
 | `stand` | base down | 2 h | 78 g |
 | `pins` (3 + 1 spare) | lying | 6 min | 2 g |
 

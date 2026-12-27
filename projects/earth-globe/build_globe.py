@@ -14,7 +14,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 SCRIPTS = os.path.join(HERE, "..", "..", "scripts")
 D = {k: float(v) for k, v in re.findall(r"^(\w+)\s*=\s*([\d.]+);", open(os.path.join(HERE, "_dims.scad")).read(), re.M)}
 SIMPLIFY = 0.04      # mm, largest surface change when merging triangles
-RIB_START = 2.5      # mm of wall between the post hole and a rib slot
+RIB_START = 1.6      # mm of wall between the post hole and a rib slot: thin, so their walls fuse
 RIB_Z0 = 1.5         # mm, slots start above the bottom layers
 
 A = D["GLOBE_D"] / 2
