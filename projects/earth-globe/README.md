@@ -2,7 +2,7 @@
 
 **Type:** replica
 **Status:** ready for fit test (nothing printed yet)
-**Material:** PLA      **Printer:** Prusa XL+ 2T HF0.4
+**Material:** PLA, Clas Ohlson Orange (38-7986-9)      **Printer:** Prusa XL+ 2T HF0.4
 
 ![Preview](out/globe.png)
 
@@ -20,14 +20,14 @@ Scale about 1 : 64 million.
 | Geoid (gravity "potato" shape, +-100 m) | Left out: under 0.05 mm even at 30x |
 
 ## Parts and print settings
-Open `out/<part>.3mf` in PrusaSlicer. All parts: **PLA, satin sheet, no supports**.
+Open `out/<part>.3mf` in PrusaSlicer. All parts: **Clas Ohlson PLA (220 C), satin sheet, no supports**.
 
 | Part | Orientation | Time | Filament |
 |------|-------------|------|----------|
 | `fit_test` | as placed | 31 min | 12 g |
-| `globe_north` | cut face down | 9 h 11 min | 177 g |
-| `globe_south` | cut face down (south pole up) | 9 h 56 min | 203 g |
-| `stand` | base down | 2 h | 78 g |
+| `globe_north` | cut face down | 9 h 19 min | 177 g |
+| `globe_south` | cut face down (south pole up) | 10 h 6 min | 203 g |
+| `stand` | base down | 2 h 10 min | 78 g |
 | `pins` (3 + 1 spare) | lying | 6 min | 2 g |
 
 Times are estimates, add about 5 min start sequence each. Halves: 3 walls, lightning infill. The south half has
